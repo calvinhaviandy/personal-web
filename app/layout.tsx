@@ -1,3 +1,4 @@
+import { Space_Grotesk } from "next/font/google";
 import localFont from "next/font/local";
 import Navbar from "@/app/components/Navbar";
 import Footer from "@/app/components/Footer";
@@ -6,20 +7,10 @@ import MotionController from "@/app/components/MotionController";
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
-const plexSans = localFont({
-  src: [
-    {
-      path: "../public/fonts/ibm-plex/IBMPlexSans-Regular-Latin1.woff2",
-      weight: "400",
-      style: "normal",
-    },
-    {
-      path: "../public/fonts/ibm-plex/IBMPlexSans-Medium-Latin1.woff2",
-      weight: "500",
-      style: "normal",
-    },
-  ],
-  variable: "--font-plex-sans",
+// Variable font; next/font downloads it at build time and serves it from this site.
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-sans",
   display: "swap",
 });
 
@@ -68,7 +59,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body className={`${plexSans.variable} ${outfit.variable} ${archiaBold.variable}`}>
+      <body className={`${spaceGrotesk.variable} ${outfit.variable} ${archiaBold.variable}`}>
         <SpaceBackdrop />
         <Navbar />
         {children}
