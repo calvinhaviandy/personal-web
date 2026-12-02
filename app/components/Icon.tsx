@@ -1,6 +1,7 @@
 export type IconName =
   | "arrow-up-right"
   | "arrow-up"
+  | "arrow-down"
   | "arrow-left"
   | "plus"
   | "sparkle"
@@ -13,6 +14,7 @@ export type IconName =
 const paths = {
   "arrow-up-right": "M6 18 18 6M6 6h12v12",
   "arrow-up": "M12 20V4M5 11l7-7 7 7",
+  "arrow-down": "M12 4v16M5 13l7 7 7-7",
   "arrow-left": "M20 12H4M11 5l-7 7 7 7",
   plus: "M12 5v14M5 12h14",
   asterisk: "M12 3v18M3 12h18M5.6 5.6l12.8 12.8M5.6 18.4 18.4 5.6",
