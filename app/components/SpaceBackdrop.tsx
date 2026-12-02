@@ -124,13 +124,27 @@ export default function SpaceBackdrop() {
           });
         };
 
+        // Scroll parallax: the near layer travels further than the far one. It uses `y`
+        // in pixels, which composes with the percent-based drift above. The travel is
+        // capped so the layers' extra height in globals.css always covers the viewport.
+        const moveFar = gsap.quickTo(far, "y", { duration: 0.6, ease: "power3.out" });
+        const moveNear = gsap.quickTo(near, "y", { duration: 0.6, ease: "power3.out" });
+        const parallax = () => {
+          const limit = window.innerHeight * 0.3;
+          moveFar(-Math.min(window.scrollY * 0.03, limit));
+          moveNear(-Math.min(window.scrollY * 0.08, limit));
+        };
+
         syncVisibility();
+        parallax();
         document.addEventListener("visibilitychange", syncVisibility);
         window.addEventListener("resize", refreshViewport);
+        window.addEventListener("scroll", parallax, { passive: true });
 
         return () => {
           document.removeEventListener("visibilitychange", syncVisibility);
           window.removeEventListener("resize", refreshViewport);
+          window.removeEventListener("scroll", parallax);
         };
       });
 

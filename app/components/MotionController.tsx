@@ -290,6 +290,90 @@ export default function MotionController() {
                 );
             }
 
+            // The header slides away while scrolling down and returns on the way back up,
+            // near the top of the page, or when something inside it takes focus.
+            const header = document.querySelector<HTMLElement>(".site-header");
+            if (header) {
+              let hidden = false;
+              let lastY = window.scrollY;
+              const setHidden = (next: boolean) => {
+                if (next === hidden) return;
+                hidden = next;
+                gsap.to(header, {
+                  yPercent: next ? -100 : 0,
+                  duration: next ? 0.35 : 0.3,
+                  ease: next ? "power2.in" : "power2.out",
+                  overwrite: "auto",
+                });
+              };
+              listen(window, "scroll", () => {
+                const y = window.scrollY;
+                const delta = y - lastY;
+                if (y < 80) setHidden(false);
+                else if (Math.abs(delta) > 6) setHidden(delta > 0);
+                else return;
+                lastY = y;
+              });
+              listen(header, "focusin", () => setHidden(false));
+              // The header outlives route changes, so never leave it parked off-screen.
+              cleanups.push(() => {
+                gsap.killTweensOf(header, "yPercent");
+                gsap.set(header, { yPercent: 0 });
+              });
+            }
+
+            // The hero recedes as it is scrolled away. This drives the section itself,
+            // so it never fights the intro, which animates the section's children.
+            const hero = document.querySelector<HTMLElement>(".hero");
+            if (hero) {
+              gsap.to(hero, {
+                opacity: 0,
+                scale: 0.94,
+                y: 60,
+                transformOrigin: "50% 40%",
+                ease: "power2.in",
+                scrollTrigger: { trigger: hero, start: 0, end: "bottom 20%", scrub: true },
+              });
+            }
+
+            // Project artwork settles from a slight zoom while its card scrolls into place.
+            select("[data-scroll-zoom]").forEach((artwork) => {
+              gsap.fromTo(
+                artwork,
+                { scale: 1.1 },
+                {
+                  scale: 1,
+                  ease: "none",
+                  scrollTrigger: {
+                    trigger: artwork.parentElement,
+                    start: "top bottom",
+                    end: "center center",
+                    scrub: 0.4,
+                  },
+                },
+              );
+            });
+
+            // The contact asterisk turns with the scroll through the closing section.
+            const contactStar = document.querySelector<SVGSVGElement>(".contact-star svg");
+            if (contactStar) {
+              gsap.fromTo(
+                contactStar,
+                { rotation: -120 },
+                {
+                  rotation: 60,
+                  ease: "none",
+                  transformOrigin: "50% 50%",
+                  scrollTrigger: {
+                    trigger: ".contact-section",
+                    start: "top bottom",
+                    end: "bottom bottom",
+                    scrub: 0.4,
+                  },
+                },
+              );
+            }
+
             // Each block rises in once, the first time it scrolls into view.
             const reveals = select(REVEAL_TARGETS);
             if (reveals.length) {

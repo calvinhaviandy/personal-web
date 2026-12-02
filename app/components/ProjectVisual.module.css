@@ -17,6 +17,11 @@
   background: #111;
 }
 
+.artworkInner {
+  position: absolute;
+  inset: 0;
+}
+
 .browser {
   position: absolute;
   inset: 6.5% 5.5%;
@@ -196,7 +201,7 @@
   object-position: 64% center;
 }
 
-.kopimalas .artwork::after {
+.kopimalas .artworkInner::after {
   position: absolute;
   z-index: 0;
   inset: 0;
