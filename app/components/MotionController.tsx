@@ -3,9 +3,14 @@
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollToPlugin } from "gsap/ScrollToPlugin";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { usePathname } from "next/navigation";
 
-gsap.registerPlugin(useGSAP, ScrollToPlugin);
+gsap.registerPlugin(useGSAP, ScrollToPlugin, ScrollTrigger);
+
+// Keep in sync with the pre-hide selector list in globals.css.
+const REVEAL_TARGETS =
+  ".section-label, .section-title, .section-intro, .links-panel, .work-card, .archive-link, .about-copy, .toolkit-block, .experience-item, .contact-section > *";
 
 type Paint = { target: HTMLElement; rest: gsap.TweenVars; active: gsap.TweenVars };
 type Interaction = {
@@ -247,10 +252,63 @@ export default function MotionController() {
             const plus = details.querySelector<HTMLElement>(".experience-plus");
             if (!plus) return;
             gsap.set(plus, { rotation: details.open ? 45 : 0 });
-            listen(details, "toggle", () =>
-              tween(plus, { rotation: details.open ? 45 : 0, duration: reduce ? 0 : 0.18 }),
-            );
+            listen(details, "toggle", () => {
+              tween(plus, { rotation: details.open ? 45 : 0, duration: reduce ? 0 : 0.18 });
+              // The page height changed, so pending reveals below need new positions.
+              ScrollTrigger.refresh();
+            });
           });
+
+          if (!reduce) {
+            if (document.querySelector(".hero")) {
+              gsap
+                .timeline({ defaults: { ease: "power3.out" } })
+                .fromTo(".hero-meta", { opacity: 0 }, { opacity: 1, duration: 0.6 }, 0)
+                .fromTo(
+                  ".portrait-orbit",
+                  { opacity: 0, scale: 0.86 },
+                  { opacity: 1, scale: 1, duration: 1 },
+                  0,
+                )
+                .fromTo(
+                  ".hero-kicker",
+                  { opacity: 0, y: 12 },
+                  { opacity: 1, y: 0, duration: 0.6 },
+                  0.2,
+                )
+                .fromTo(
+                  ".hero-line-inner",
+                  { yPercent: 110 },
+                  { yPercent: 0, duration: 0.9, ease: "power4.out", stagger: 0.09 },
+                  0.28,
+                )
+                .fromTo(
+                  ".hero-intro, .hero-actions, .availability",
+                  { opacity: 0, y: 14 },
+                  { opacity: 1, y: 0, duration: 0.6, stagger: 0.08 },
+                  0.62,
+                );
+            }
+
+            // Each block rises in once, the first time it scrolls into view.
+            const reveals = select(REVEAL_TARGETS);
+            if (reveals.length) {
+              gsap.set(reveals, { opacity: 0, y: 22 });
+              ScrollTrigger.batch(reveals, {
+                start: "top 92%",
+                once: true,
+                onEnter: (batch) =>
+                  gsap.to(batch, {
+                    opacity: 1,
+                    y: 0,
+                    duration: 0.7,
+                    ease: "power3.out",
+                    stagger: 0.07,
+                    clearProps: "opacity,transform",
+                  }),
+              });
+            }
+          }
 
           const portrait = document.querySelector<HTMLElement>(".portrait-orbit");
           if (portrait && !reduce) {

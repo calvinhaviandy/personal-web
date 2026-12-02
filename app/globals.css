@@ -179,6 +179,13 @@ svg {
   backdrop-filter: blur(16px);
 }
 
+/* Beats the generic `body > :not(.space-backdrop)` stacking rule above. */
+body > .site-header {
+  position: sticky;
+  z-index: 10;
+  top: 0;
+}
+
 .site-header-inner {
   display: flex;
   width: min(100% - 48px, 1120px);
@@ -229,6 +236,7 @@ html:not([data-gsap-ui]) .header-links a:focus-visible {
 .archive-page,
 .detail-page {
   isolation: isolate;
+  scroll-margin-top: 90px;
 }
 
 .hero,
@@ -358,6 +366,26 @@ html:not([data-gsap-ui]) .header-links a:focus-visible {
 
 .hero h1 span {
   color: var(--white);
+}
+
+/* Each line is a mask so the intro can slide the text up from below it. */
+.hero-line {
+  display: block;
+  overflow: hidden;
+  margin-bottom: -0.14em;
+  padding-bottom: 0.14em;
+}
+
+.hero-line-inner {
+  display: block;
+}
+
+.hero-actions {
+  display: flex;
+  margin-top: 28px;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
 }
 
 .hero-intro {
@@ -1090,10 +1118,64 @@ html:not([data-gsap-ui]) .next-project:focus-visible small {
   color: rgba(0, 0, 0, 0.55);
 }
 
+/* Project previews break out of the 760px text column to match the header width. */
+@media (min-width: 840px) {
+  .project-list,
+  .archive-list,
+  .archive-link {
+    --wide: min(100vw - 80px, 1120px);
+    width: var(--wide);
+    margin-inline: calc(50% - var(--wide) / 2);
+  }
+  .project-list,
+  .archive-list {
+    gap: 24px;
+  }
+}
+
+/*
+ * Entrance targets stay hidden until MotionController takes over, so there is no
+ * flash before the intro. If the script never runs they fade in on their own.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-gsap-ui])
+    :is(
+      [data-intro],
+      .section-label,
+      .section-title,
+      .section-intro,
+      .links-panel,
+      .work-card,
+      .archive-link,
+      .about-copy,
+      .toolkit-block,
+      .experience-item,
+      .contact-section > *
+    ) {
+    animation: motion-failsafe 0.4s 3s both;
+  }
+}
+
+@keyframes motion-failsafe {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 @media (max-width: 620px) {
   .site-header-inner,
   .site-footer-inner {
     width: min(100% - 40px, 1120px);
+  }
+  .hero-actions {
+    width: 100%;
+    margin-top: 24px;
+  }
+  .hero-actions .detail-action {
+    flex: 1 1 140px;
   }
   .brand {
     font-size: 10px;

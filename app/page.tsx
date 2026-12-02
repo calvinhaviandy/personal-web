@@ -29,12 +29,12 @@ export default function HomePage() {
   return (
     <main id="top" className="home-page">
       <section className="hero" aria-labelledby="hero-title">
-        <div className="hero-meta">
+        <div className="hero-meta" data-intro>
           <span>PORTFOLIO / 2026</span>
           <span>BASED IN INDONESIA</span>
         </div>
 
-        <div className="portrait-orbit" aria-hidden="true">
+        <div className="portrait-orbit" aria-hidden="true" data-intro>
           <span className="orbit-plane orbit-plane-one">
             <span className="orbit-rotor">
               <span className="orbit-marker" />
@@ -57,22 +57,43 @@ export default function HomePage() {
           </div>
         </div>
 
-        <p className="hero-kicker">
+        <p className="hero-kicker" data-intro>
           <span className="small-star" aria-hidden="true">
             <Icon name="sparkle" />
           </span>{" "}
           FULL-STACK DEVELOPER & DESIGNER
         </p>
         <h1 id="hero-title">
-          Calvin
-          <br />
-          <span>Haviandy.</span>
+          <span className="hero-line">
+            <span className="hero-line-inner" data-intro>
+              Calvin
+            </span>
+          </span>{" "}
+          <span className="hero-line">
+            <span className="hero-line-inner" data-intro>
+              Haviandy.
+            </span>
+          </span>
         </h1>
-        <p className="hero-intro">
+        <p className="hero-intro" data-intro>
           I turn rough ideas into websites people can use. I design the screen, write the code, and
           care about how it feels.
         </p>
-        <div className="availability">
+        <div className="hero-actions" data-intro>
+          <Link href="#work" className="detail-action primary">
+            See my work{" "}
+            <span aria-hidden="true">
+              <Icon name="arrow-down" />
+            </span>
+          </Link>
+          <a href="mailto:calvinhaviandy@gmail.com" className="detail-action">
+            Get in touch{" "}
+            <span aria-hidden="true">
+              <Icon name="arrow-up-right" />
+            </span>
+          </a>
+        </div>
+        <div className="availability" data-intro>
           <span className="availability-dot" aria-hidden="true" /> AVAILABLE FOR SELECTED WORK
         </div>
       </section>
