@@ -1,17 +1,28 @@
-# Calvin Haviandy — Portfolio
+# calvinhaviandy.vercel.app
 
-A monochrome, space-inspired portfolio with full-color project imagery, a link-first home page, and project detail pages. Built with Next.js App Router, React, TypeScript, CSS, and GSAP.
+My personal site. One page about me and what I've built, plus a page for each project.
 
-## Run locally
+Live at [calvinhaviandy.vercel.app](https://calvinhaviandy.vercel.app).
 
-Use Node.js 20.9 or newer.
+## Stack
+
+- Next.js (App Router) with React and TypeScript
+- Plain CSS, no UI framework
+- GSAP for the animations
+- Deployed on Vercel
+
+## Running it
+
+You need Node.js 20.9 or newer.
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). Before starting a production build, stop the development server so both commands do not write to `.next` at the same time.
+Then open [http://localhost:3000](http://localhost:3000).
+
+Before pushing I usually run:
 
 ```bash
 npm run lint
@@ -19,29 +30,29 @@ npm run format:check
 npm run build
 ```
 
-## Edit content
+Stop the dev server before running a build, since both write to `.next`.
 
-- Profile, links, and page copy: `app/page.tsx`
-- Projects and live/source URLs: `public/api/project.json` (shared through `app/data/projects.ts`)
-- Experience: `public/api/experience.json`
-- Static visual system: `app/globals.css`
-- Star drift and shooting stars: `app/components/SpaceBackdrop.tsx`
-- Orbit, card interactions, accordion indicators, and anchor scrolling: `app/components/MotionController.tsx`
-- Project archive: `app/project/page.tsx`
-- Project details and metadata: `app/project/[slug]/page.tsx`
+There is also a `Dockerfile` and `docker-compose.yml` if you'd rather run it in a container. I deploy through Vercel, so those are optional.
 
-Project images live in `public/image/project/`. The project pages show a monochrome typographic cover when a project has no image.
+## Where things are
 
-Portfolio typography uses locally hosted IBM Plex Sans in regular and medium weights. Project-cover lettering keeps its original fonts. Font sources and the IBM license are in `public/fonts/ibm-plex/`.
+| What                                | Where                                 |
+| ----------------------------------- | ------------------------------------- |
+| Home page text, links, and sections | `app/page.tsx`                        |
+| Projects                            | `public/api/project.json`             |
+| Experience                          | `public/api/experience.json`          |
+| All projects page                   | `app/project/page.tsx`                |
+| Single project page                 | `app/project/[slug]/page.tsx`         |
+| Styles                              | `app/globals.css`                     |
+| Starfield background                | `app/components/SpaceBackdrop.tsx`    |
+| Hover, scroll, and intro animations | `app/components/MotionController.tsx` |
+| Project preview images on the cards | `app/components/ProjectVisual.tsx`    |
 
-## Repository maintenance
+To add a project, add an entry to `project.json` and put its images in `public/image/project/`. A project without an image gets a plain text cover.
 
-Use npm and the committed `package-lock.json`; there is no separate Bun lockfile. Run `npm run format` to apply the pinned development-only formatter, or `npm run format:check` to check formatting without editing files.
+## Notes
 
-Only the eight projects in `project.json` are part of the current portfolio. Starter assets and placeholder data have been removed. Personal photos, certificates, education records, and original artwork are retained even when they are not displayed. Unreferenced project folders with uncertain ownership are retained until confirmed as template content. Removing unused assets does not erase their earlier copies from Git history.
-
-The Docker configuration is retained as an optional deployment workflow. `AGENTS.md` and `CLAUDE.md` are current editor instructions, not legacy portfolio content. Keep font licenses and asset source records when changing visuals.
-
-## Motion
-
-GSAP owns animated transforms and color changes; CSS keeps layout, decoration, and no-JavaScript interaction fallbacks. Pages remain server-rendered and visible before hydration. Motion respects `prefers-reduced-motion`, pauses continuous loops in hidden tabs, and pauses the avatar orbit when offscreen. Route and media-query changes clean up animation contexts and event listeners.
+- The site is black and white on purpose. The project previews are the only color.
+- Text is set in Space Grotesk, loaded through `next/font` so it is served from the site itself. The lettering inside the project covers uses Outfit and Archia from `public/fonts/`.
+- Animations are turned off for anyone with reduced motion enabled in their system settings.
+- `public/` holds a few things the site doesn't show right now (certificates, education, some older images). I'm keeping them around for later.
