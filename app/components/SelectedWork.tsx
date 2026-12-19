@@ -7,8 +7,8 @@ export default function SelectedWork() {
   return (
     <section id="work" className="content-section" aria-labelledby="work-title">
       <div className="section-label">
-        <span>02 / SELECTED WORK</span>
-        <span>{String(featuredProjects.length).padStart(2, "0")} SIGNALS</span>
+        <span>01 / SELECTED WORK</span>
+        <span>{String(featuredProjects.length).padStart(2, "0")} PROJECTS</span>
       </div>
       <h2 id="work-title" className="section-title">
         Things I&apos;ve built<span className="title-period">.</span>

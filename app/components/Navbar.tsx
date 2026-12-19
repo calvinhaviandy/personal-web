@@ -13,9 +13,7 @@ export default function Navbar() {
         </Link>
         <div className="header-links">
           <Link href="/#work">Work</Link>
-          <a href="mailto:calvinhaviandy@gmail.com">
-            Contact <Icon name="arrow-up-right" />
-          </a>
+          <Link href="/#contact">Contact</Link>
         </div>
       </nav>
     </header>

@@ -56,10 +56,10 @@ export default function ProjectVisual({ slug, title, category, year, cover }: Pr
   const capture = captures[slug];
   const isCover = slug === "nutrimind" || slug === "kopi-malas";
   const label = isCover
-    ? "PROJECT COVER"
+    ? "COVER ART"
     : slug === "streamflix" || slug === "gizitron"
-      ? "INTERFACE DESIGN"
-      : "INTERFACE CAPTURE";
+      ? "DESIGN MOCKUP"
+      : "SCREENSHOT";
 
   return (
     <div

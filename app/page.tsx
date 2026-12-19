@@ -1,26 +1,17 @@
 import Image from "next/image";
 import Link from "next/link";
 import Icon from "@/app/components/Icon";
+import CopyEmail from "@/app/components/CopyEmail";
 import ExperienceList from "@/app/components/ExperienceList";
 import SelectedWork from "@/app/components/SelectedWork";
-import { featuredProjects } from "@/app/data/projects";
 import experiences from "@/public/api/experience.json";
 
+const email = "calvinhaviandy@gmail.com";
+
 const socialLinks = [
-  { label: "GitHub", icon: "github", href: "https://github.com/calvinhaviandy", external: true },
-  {
-    label: "LinkedIn",
-    icon: "linkedin",
-    href: "https://www.linkedin.com/in/calvinhaviandy/",
-    external: true,
-  },
-  {
-    label: "Instagram",
-    icon: "instagram",
-    href: "https://www.instagram.com/calvinhaviandy/",
-    external: true,
-  },
-  { label: "Email", icon: "mail", href: "mailto:calvinhaviandy@gmail.com", external: false },
+  { label: "GitHub", icon: "github", href: "https://github.com/calvinhaviandy" },
+  { label: "LinkedIn", icon: "linkedin", href: "https://www.linkedin.com/in/calvinhaviandy/" },
+  { label: "Instagram", icon: "instagram", href: "https://www.instagram.com/calvinhaviandy/" },
 ] as const;
 
 const toolkit = ["TypeScript", "React", "Next.js", "Laravel", "Figma"];
@@ -29,12 +20,12 @@ export default function HomePage() {
   return (
     <main id="top" className="home-page">
       <section className="hero" aria-labelledby="hero-title">
-        <div className="hero-meta" data-intro>
+        <div className="hero-meta">
           <span>PORTFOLIO / 2026</span>
           <span>BASED IN INDONESIA</span>
         </div>
 
-        <div className="portrait-orbit" aria-hidden="true" data-intro>
+        <div className="portrait-orbit" aria-hidden="true">
           <span className="orbit-plane orbit-plane-one">
             <span className="orbit-rotor">
               <span className="orbit-marker" />
@@ -57,7 +48,7 @@ export default function HomePage() {
           </div>
         </div>
 
-        <p className="hero-kicker" data-intro>
+        <p className="hero-kicker">
           <span className="small-star" aria-hidden="true">
             <Icon name="sparkle" />
           </span>{" "}
@@ -65,101 +56,32 @@ export default function HomePage() {
         </p>
         <h1 id="hero-title">
           <span className="hero-line">
-            <span className="hero-line-inner" data-intro>
-              Calvin
-            </span>
+            <span className="hero-line-inner">Calvin</span>
           </span>{" "}
           <span className="hero-line">
-            <span className="hero-line-inner" data-intro>
-              Haviandy.
-            </span>
+            <span className="hero-line-inner">Haviandy.</span>
           </span>
         </h1>
-        <p className="hero-intro" data-intro>
+        <p className="hero-intro">
           I turn rough ideas into websites people can use. I design the screen, write the code, and
           care about how it feels.
         </p>
-        <div className="hero-actions" data-intro>
+        <div className="hero-actions">
           <Link href="#work" className="detail-action primary">
             See my work{" "}
             <span aria-hidden="true">
               <Icon name="arrow-down" />
             </span>
           </Link>
-          <a href="mailto:calvinhaviandy@gmail.com" className="detail-action">
+          <Link href="#contact" className="detail-action">
             Get in touch{" "}
             <span aria-hidden="true">
-              <Icon name="arrow-up-right" />
-            </span>
-          </a>
-        </div>
-        <div className="availability" data-intro>
-          <span className="availability-dot" aria-hidden="true" /> AVAILABLE FOR SELECTED WORK
-        </div>
-      </section>
-
-      <section id="links" className="content-section links-section" aria-labelledby="links-title">
-        <div className="section-label">
-          <span>01 / FIND ME</span>
-        </div>
-        <h2 id="links-title" className="visually-hidden">
-          Explore and connect
-        </h2>
-        <div className="links-panel">
-          <Link href="#work" className="link-card">
-            <span className="link-card-kicker">
-              {String(featuredProjects.length).padStart(2, "0")} SELECTED PROJECTS
-            </span>
-            <svg
-              className="link-card-orbit"
-              viewBox="0 0 160 160"
-              width="160"
-              height="160"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1"
-              aria-hidden="true"
-              focusable="false"
-            >
-              <ellipse cx="80" cy="80" rx="68" ry="27" transform="rotate(-28 80 80)" />
-              <ellipse cx="80" cy="80" rx="68" ry="27" transform="rotate(62 80 80)" />
-              <circle cx="80" cy="80" r="16" />
-              <circle cx="139" cy="48" r="3" fill="currentColor" stroke="none" />
-              <circle cx="48" cy="21" r="2" fill="currentColor" stroke="none" />
-              <path d="M80 72v16M72 80h16" />
-            </svg>
-            <div className="link-card-content">
-              <strong className="link-card-title">
-                Explore
-                <br />
-                my work.
-              </strong>
-              <p className="link-card-note">Websites, apps &amp; interfaces.</p>
-            </div>
-            <span className="link-card-arrow" aria-hidden="true">
-              <Icon name="arrow-up-right" />
+              <Icon name="arrow-down" />
             </span>
           </Link>
-          <ul className="social-links">
-            {socialLinks.map((item) => (
-              <li key={item.label}>
-                <a
-                  href={item.href}
-                  target={item.external ? "_blank" : undefined}
-                  rel={item.external ? "noopener noreferrer" : undefined}
-                  className="social-link"
-                >
-                  <span className="social-link-icon" aria-hidden="true">
-                    <Icon name={item.icon} />
-                  </span>
-                  <span className="social-link-arrow" aria-hidden="true">
-                    <Icon name="arrow-up-right" />
-                  </span>
-                  <strong className="social-link-label">{item.label}</strong>
-                </a>
-              </li>
-            ))}
-          </ul>
+        </div>
+        <div className="availability">
+          <span className="availability-dot" aria-hidden="true" /> AVAILABLE FOR SELECTED WORK
         </div>
       </section>
 
@@ -167,7 +89,7 @@ export default function HomePage() {
 
       <section id="about" className="content-section" aria-labelledby="about-title">
         <div className="section-label">
-          <span>03 / ABOUT</span>
+          <span>02 / ABOUT</span>
           <span>THE PERSON BEHIND THE SCREEN</span>
         </div>
         <h2 id="about-title" className="section-title">
@@ -190,7 +112,7 @@ export default function HomePage() {
 
       <section id="experience" className="content-section" aria-labelledby="experience-title">
         <div className="section-label">
-          <span>04 / EXPERIENCE</span>
+          <span>03 / EXPERIENCE</span>
           <span>PAST & PRESENT</span>
         </div>
         <h2 id="experience-title" className="section-title">
@@ -207,22 +129,40 @@ export default function HomePage() {
         <span className="contact-star" aria-hidden="true">
           <Icon name="asterisk" />
         </span>
-        <p className="micro-label">05 / NEXT CONNECTION</p>
+        <p className="micro-label">04 / CONTACT</p>
         <h2 id="contact-title">
           Have an idea
           <br />
           worth building?
         </h2>
         <p>Send me the rough version. We can figure out the rest together.</p>
-        <a href="mailto:calvinhaviandy@gmail.com" className="contact-link">
+        <a href={`mailto:${email}`} className="contact-link">
           Let&apos;s talk{" "}
           <span aria-hidden="true">
             <Icon name="arrow-up-right" />
           </span>
         </a>
-        <a href="mailto:calvinhaviandy@gmail.com" className="contact-email">
-          calvinhaviandy@gmail.com
-        </a>
+        <div className="contact-email-row">
+          <a href={`mailto:${email}`} className="contact-email">
+            {email}
+          </a>
+          <CopyEmail email={email} />
+        </div>
+        <ul className="social-links" aria-label="Elsewhere">
+          {socialLinks.map((item) => (
+            <li key={item.label}>
+              <a href={item.href} target="_blank" rel="noopener noreferrer" className="social-link">
+                <span className="social-link-icon" aria-hidden="true">
+                  <Icon name={item.icon} />
+                </span>
+                <span className="social-link-arrow" aria-hidden="true">
+                  <Icon name="arrow-up-right" />
+                </span>
+                <strong className="social-link-label">{item.label}</strong>
+              </a>
+            </li>
+          ))}
+        </ul>
       </section>
     </main>
   );

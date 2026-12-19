@@ -45,8 +45,11 @@ There is also a `Dockerfile` and `docker-compose.yml` if you'd rather run it in 
 | Single project page                 | `app/project/[slug]/page.tsx`         |
 | Styles                              | `app/globals.css`                     |
 | Starfield background                | `app/components/SpaceBackdrop.tsx`    |
-| Hover, scroll, and intro animations | `app/components/MotionController.tsx` |
+| Hover and scroll animations         | `app/components/MotionController.tsx` |
 | Project preview images on the cards | `app/components/ProjectVisual.tsx`    |
+| Copy email button                   | `app/components/CopyEmail.tsx`        |
+| Link preview image (shared links)   | `public/image/og.png`                 |
+| Shared link preview settings        | `app/data/site.ts`                    |
 
 To add a project, add an entry to `project.json` and put its images in `public/image/project/`. A project without an image gets a plain text cover.
 
@@ -55,4 +58,5 @@ To add a project, add an entry to `project.json` and put its images in `public/i
 - The site is black and white on purpose. The project previews are the only color.
 - Text is set in Space Grotesk, loaded through `next/font` so it is served from the site itself. The lettering inside the project covers uses Outfit and Archia from `public/fonts/`.
 - Animations are turned off for anyone with reduced motion enabled in their system settings.
+- The hero intro runs in CSS so the name shows on first paint. GSAP handles the scroll and hover motion.
 - `public/` holds a few things the site doesn't show right now (certificates, education, some older images). I'm keeping them around for later.
