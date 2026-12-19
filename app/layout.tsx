@@ -4,6 +4,7 @@ import Navbar from "@/app/components/Navbar";
 import Footer from "@/app/components/Footer";
 import SpaceBackdrop from "@/app/components/SpaceBackdrop";
 import MotionController from "@/app/components/MotionController";
+import { sharedOpenGraph } from "@/app/data/site";
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
@@ -41,13 +42,12 @@ export const metadata: Metadata = {
     "Calvin Haviandy designs and builds websites, tools, and digital products. Explore selected work and connect.",
   icons: { icon: "/icon.svg" },
   openGraph: {
+    ...sharedOpenGraph,
     title: "Calvin Haviandy — Developer & Designer",
     description: "Websites, tools, and digital products by Calvin Haviandy.",
     url: "/",
-    siteName: "Calvin Haviandy",
-    locale: "en_US",
-    type: "website",
   },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {

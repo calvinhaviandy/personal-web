@@ -15,6 +15,8 @@
 
 html {
   background: var(--black);
+  /* Keeps keyboard focus clear of the sticky header. */
+  scroll-padding-top: 80px;
 }
 
 body {
@@ -34,6 +36,14 @@ body > .space-backdrop {
   overflow: hidden;
   pointer-events: none;
   background: var(--black);
+  /* Stars dim behind the 760px text column so they don't land between letters. */
+  mask-image: linear-gradient(
+    90deg,
+    #000 calc(50% - 480px),
+    rgb(0 0 0 / 0.4) calc(50% - 360px),
+    rgb(0 0 0 / 0.4) calc(50% + 360px),
+    #000 calc(50% + 480px)
+  );
 }
 
 .star-layer {
@@ -133,6 +143,7 @@ summary {
 }
 
 a:focus-visible,
+button:focus-visible,
 summary:focus-visible {
   outline: 2px solid var(--white);
   outline-offset: 4px;
@@ -153,7 +164,6 @@ svg {
 
 .brand-symbol,
 .small-star,
-.link-card-arrow,
 .social-link-arrow,
 .work-card-arrow,
 .experience-plus,
@@ -442,106 +452,15 @@ html:not([data-gsap-ui]) .header-links a:focus-visible {
   margin-top: 23px;
 }
 
-.links-section .section-label span {
-  text-align: left;
-}
-
-.links-panel {
-  display: grid;
-  margin-top: 23px;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-  gap: 12px;
-}
-
-.link-card {
-  position: relative;
-  display: grid;
-  min-width: 0;
-  min-height: 228px;
-  overflow: hidden;
-  padding: 23px;
-  grid-template-columns: minmax(0, 1fr) 40px;
-  grid-template-rows: auto 1fr;
-  gap: 20px 12px;
-  border: 1px solid var(--white);
-  background: var(--white);
-  color: var(--black);
-}
-
-html:not([data-gsap-ui]) .link-card:hover,
-html:not([data-gsap-ui]) .link-card:focus-visible {
-  background: var(--black);
-  color: var(--white);
-}
-
-.link-card-kicker {
-  position: relative;
-  z-index: 1;
-  grid-column: 1 / -1;
-  opacity: 0.6;
-  font:
-    10px ui-monospace,
-    SFMono-Regular,
-    Consolas,
-    monospace;
-  letter-spacing: 0.1em;
-  line-height: 1.5;
-}
-
-.link-card-orbit {
-  position: absolute;
-  top: 23px;
-  right: 18px;
-  width: 110px;
-  height: 110px;
-  opacity: 0.16;
-  pointer-events: none;
-}
-
-.link-card-content {
-  position: relative;
-  z-index: 1;
-  min-width: 0;
-  align-self: end;
-}
-
-.link-card-title {
-  display: block;
-  font-family: var(--font-sans), Arial, sans-serif;
-  font-size: clamp(30px, 4.2vw, 34px);
-  font-weight: 500;
-  letter-spacing: -0.025em;
-  line-height: 1.1;
-}
-
-.link-card-note {
-  margin: 12px 0 0;
-  opacity: 0.68;
-  font-size: 13px;
-  line-height: 1.45;
-}
-
-.link-card-arrow {
-  position: relative;
-  z-index: 1;
-  width: 40px;
-  height: 40px;
-  align-self: end;
-  justify-self: end;
-  border: 1px solid currentColor;
-  border-radius: 50%;
-  font-size: 20px;
-}
-
 .social-links {
   display: grid;
-  min-width: 0;
-  margin: 0;
+  width: min(100%, 520px);
+  margin: 36px auto 0;
   padding: 0;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-template-rows: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
   list-style: none;
+  text-align: left;
 }
 
 .social-links li {
@@ -655,7 +574,7 @@ html:not([data-gsap-ui]) .work-card:focus-within {
 .work-card-index {
   color: var(--faint);
   font:
-    10px ui-monospace,
+    11px ui-monospace,
     SFMono-Regular,
     Consolas,
     monospace;
@@ -685,7 +604,7 @@ html:not([data-gsap-ui]) .work-card:focus-within {
   margin-top: 13px;
   color: var(--faint);
   font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
@@ -880,14 +799,35 @@ html:not([data-gsap-ui]) .contact-link:focus-visible {
   font-family: Arial, sans-serif;
   font-size: 22px;
 }
+.contact-email-row {
+  display: flex;
+  margin-top: 16px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 14px;
+}
 .contact-email {
   display: inline-block;
-  margin-top: 16px;
   color: var(--muted);
   font-size: 13px;
   text-decoration: underline;
   text-decoration-color: var(--line);
   text-underline-offset: 4px;
+}
+.copy-email {
+  min-width: 64px;
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  background: var(--black);
+  color: var(--muted);
+  font-size: 12px;
+  cursor: pointer;
+}
+.copy-email:hover {
+  border-color: var(--white);
+  color: var(--white);
 }
 
 .site-footer {
@@ -904,7 +844,7 @@ html:not([data-gsap-ui]) .contact-link:focus-visible {
   gap: 18px;
   color: var(--faint);
   font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -1096,7 +1036,7 @@ html:not([data-gsap-ui]) .next-project:focus-visible {
 .next-project small {
   color: var(--faint);
   font:
-    10px ui-monospace,
+    11px ui-monospace,
     SFMono-Regular,
     Consolas,
     monospace;
@@ -1135,17 +1075,71 @@ html:not([data-gsap-ui]) .next-project:focus-visible small {
 }
 
 /*
- * Entrance targets stay hidden until MotionController takes over, so there is no
- * flash before the intro. If the script never runs they fade in on their own.
+ * The hero intro runs in CSS rather than GSAP, so the name appears on first paint
+ * instead of waiting for JavaScript. Easings match GSAP's power3.out and power4.out.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-meta {
+    animation: intro-fade 0.6s cubic-bezier(0.215, 0.61, 0.355, 1) both;
+  }
+  .portrait-orbit {
+    animation: intro-orbit 1s cubic-bezier(0.215, 0.61, 0.355, 1) both;
+  }
+  .hero-kicker {
+    animation: intro-rise 0.6s 0.2s cubic-bezier(0.215, 0.61, 0.355, 1) both;
+  }
+  .hero-line-inner {
+    animation: intro-line 0.9s 0.28s cubic-bezier(0.23, 1, 0.32, 1) both;
+  }
+  .hero-line ~ .hero-line .hero-line-inner {
+    animation-delay: 0.37s;
+  }
+  .hero-intro,
+  .hero-actions,
+  .availability {
+    animation: intro-rise 0.6s 0.62s cubic-bezier(0.215, 0.61, 0.355, 1) both;
+  }
+  .hero-actions {
+    animation-delay: 0.7s;
+  }
+  .availability {
+    animation-delay: 0.78s;
+  }
+}
+
+@keyframes intro-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes intro-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+@keyframes intro-orbit {
+  from {
+    opacity: 0;
+    transform: scale(0.86);
+  }
+}
+@keyframes intro-line {
+  from {
+    transform: translateY(110%);
+  }
+}
+
+/*
+ * Scroll reveal targets stay hidden until MotionController takes over, so there is no
+ * flash before they rise in. If the script never runs they fade in on their own.
  */
 @media (prefers-reduced-motion: no-preference) {
   html:not([data-gsap-ui])
     :is(
-      [data-intro],
       .section-label,
       .section-title,
       .section-intro,
-      .links-panel,
       .work-card,
       .archive-link,
       .about-copy,
@@ -1179,7 +1173,7 @@ html:not([data-gsap-ui]) .next-project:focus-visible small {
     flex: 1 1 140px;
   }
   .brand {
-    font-size: 10px;
+    font-size: 11px;
     gap: 7px;
   }
   .brand-symbol {
@@ -1195,7 +1189,6 @@ html:not([data-gsap-ui]) .next-project:focus-visible small {
     padding-bottom: 26px;
   }
   .hero-meta {
-    font-size: 10px;
     letter-spacing: 0.035em;
   }
   .portrait-orbit {
@@ -1223,37 +1216,19 @@ html:not([data-gsap-ui]) .next-project:focus-visible small {
     padding-bottom: 50px;
   }
   .section-label {
-    font-size: 10px;
     letter-spacing: 0.035em;
   }
-  .links-panel {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 10px;
-  }
-  .link-card {
-    min-height: 176px;
-    padding: 20px;
-    gap: 16px 12px;
-  }
-  .link-card-title {
-    font-size: 30px;
-  }
-  .link-card-note {
-    margin-top: 9px;
-  }
-  .link-card-orbit {
-    top: 17px;
-    right: 19px;
-    width: 108px;
-    height: 108px;
-  }
   .social-links {
-    gap: 10px;
+    margin-top: 30px;
+    gap: 8px;
   }
   .social-link {
     min-height: 88px;
-    padding: 15px;
-    gap: 12px 8px;
+    padding: 14px;
+    gap: 12px 6px;
+  }
+  .social-link-label {
+    font-size: 15px;
   }
   .social-link-icon {
     width: 20px;
@@ -1320,7 +1295,7 @@ html:not([data-gsap-ui]) .next-project:focus-visible small {
     gap: 12px;
   }
   .header-links a {
-    font-size: 10px;
+    font-size: 11px;
   }
   .hero h1 {
     font-size: 58px;

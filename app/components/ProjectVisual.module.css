@@ -100,7 +100,7 @@
   border-top: 1px solid rgba(255, 255, 255, 0.2);
   color: rgba(255, 255, 255, 0.64);
   font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-  font-size: clamp(8px, 1.7cqw, 10px);
+  font-size: clamp(11px, 1.7cqw, 12px);
   letter-spacing: 0.06em;
   line-height: 1.4;
   text-transform: uppercase;
