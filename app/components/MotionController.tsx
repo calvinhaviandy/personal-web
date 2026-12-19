@@ -10,18 +10,16 @@ gsap.registerPlugin(useGSAP, ScrollToPlugin, ScrollTrigger);
 
 // Keep in sync with the pre-hide selector list in globals.css.
 const REVEAL_TARGETS =
-  ".section-label, .section-title, .section-intro, .links-panel, .work-card, .archive-link, .about-copy, .toolkit-block, .experience-item, .contact-section > *";
+  ".section-label, .section-title, .section-intro, .work-card, .archive-link, .about-copy, .toolkit-block, .experience-item, .contact-section > *";
 
 type Paint = { target: HTMLElement; rest: gsap.TweenVars; active: gsap.TweenVars };
 type Interaction = {
   paints?: Paint[];
   arrow?: HTMLElement | null;
   preview?: HTMLElement | null;
-  lift?: boolean;
   press?: boolean;
   focusWithin?: boolean;
   arrowDistance?: number;
-  orbit?: SVGSVGElement | null;
 };
 
 // Only motion is client-side; the portfolio content remains server-rendered.
@@ -76,12 +74,7 @@ export default function MotionController() {
               options.paints?.forEach(({ target, rest, active: highlighted }) =>
                 tween(target, active ? highlighted : rest),
               );
-              if (options.lift || options.press) {
-                tween(element, {
-                  y: !reduce && options.lift && active && !pressed ? -2 : 0,
-                  scale: !reduce && options.press && pressed ? 0.985 : 1,
-                });
-              }
+              if (options.press) tween(element, { scale: !reduce && pressed ? 0.985 : 1 });
               const arrowDistance = (options.arrowDistance ?? 3) + (pressed ? 1 : 0);
               if (options.arrow)
                 tween(options.arrow, {
@@ -89,11 +82,6 @@ export default function MotionController() {
                   y: !reduce && active ? -arrowDistance : 0,
                 });
               if (options.preview) tween(options.preview, { y: !reduce && active ? -2 : 0 });
-              if (options.orbit)
-                tween(options.orbit, {
-                  rotation: !reduce && active ? 12 : 0,
-                  transformOrigin: "50% 50%",
-                });
             };
             if (canHover) {
               listen(element, "pointerenter", () => {
@@ -145,22 +133,6 @@ export default function MotionController() {
             if (hovered || focused) update();
           };
 
-          select(".link-card").forEach((card) => {
-            const paints: Paint[] = [
-              {
-                target: card,
-                rest: { backgroundColor: "#fff", color: "#000" },
-                active: { backgroundColor: "#000", color: "#fff" },
-              },
-            ];
-            bind(card, {
-              paints,
-              arrow: card.querySelector<HTMLElement>(".link-card-arrow"),
-              orbit: card.querySelector<SVGSVGElement>(".link-card-orbit"),
-              lift: true,
-              press: true,
-            });
-          });
           select(".social-link").forEach((link) =>
             bind(link, {
               paints: [
@@ -260,35 +232,7 @@ export default function MotionController() {
           });
 
           if (!reduce) {
-            if (document.querySelector(".hero")) {
-              gsap
-                .timeline({ defaults: { ease: "power3.out" } })
-                .fromTo(".hero-meta", { opacity: 0 }, { opacity: 1, duration: 0.6 }, 0)
-                .fromTo(
-                  ".portrait-orbit",
-                  { opacity: 0, scale: 0.86 },
-                  { opacity: 1, scale: 1, duration: 1 },
-                  0,
-                )
-                .fromTo(
-                  ".hero-kicker",
-                  { opacity: 0, y: 12 },
-                  { opacity: 1, y: 0, duration: 0.6 },
-                  0.2,
-                )
-                .fromTo(
-                  ".hero-line-inner",
-                  { yPercent: 110 },
-                  { yPercent: 0, duration: 0.9, ease: "power4.out", stagger: 0.09 },
-                  0.28,
-                )
-                .fromTo(
-                  ".hero-intro, .hero-actions, .availability",
-                  { opacity: 0, y: 14 },
-                  { opacity: 1, y: 0, duration: 0.6, stagger: 0.08 },
-                  0.62,
-                );
-            }
+            // The hero intro runs in CSS (globals.css) so it starts on first paint.
 
             // The header slides away while scrolling down and returns on the way back up,
             // near the top of the page, or when something inside it takes focus.

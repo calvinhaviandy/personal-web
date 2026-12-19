@@ -2,6 +2,21 @@ import Link from "next/link";
 import Icon from "@/app/components/Icon";
 import ProjectCard from "@/app/components/ProjectCard";
 import { projects } from "@/app/data/projects";
+import { sharedOpenGraph } from "@/app/data/site";
+import type { Metadata } from "next";
+
+const description = "Websites, tools, and product ideas by Calvin Haviandy.";
+
+export const metadata: Metadata = {
+  title: "Projects",
+  description,
+  openGraph: {
+    ...sharedOpenGraph,
+    title: "Projects — Calvin Haviandy",
+    description,
+    url: "/project",
+  },
+};
 
 export default function ProjectsPage() {
   return (

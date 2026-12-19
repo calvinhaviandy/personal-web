@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import Icon from "@/app/components/Icon";
 import ProjectVisual from "@/app/components/ProjectVisual";
 import { projects } from "@/app/data/projects";
+import { sharedOpenGraph } from "@/app/data/site";
 import type { Metadata } from "next";
 
 interface Params {
@@ -20,9 +21,17 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
   const project = projects.find((item) => item.slug === slug);
 
+  if (!project) return { title: "Project" };
+
   return {
-    title: project?.title ?? "Project",
-    description: project?.description,
+    title: project.title,
+    description: project.description,
+    openGraph: {
+      ...sharedOpenGraph,
+      title: `${project.title} — Calvin Haviandy`,
+      description: project.summary,
+      url: `/project/${project.slug}`,
+    },
   };
 }
 

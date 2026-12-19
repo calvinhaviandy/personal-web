@@ -7,17 +7,17 @@
     "description": "I troubleshoot user issues, turn recurring problems into clear reports, and work with the development team on escalations. I also reproduce bugs and check fixes before they reach users."
   },
   {
-    "name": "AOK Foundation",
-    "time": "Jan 2021 — Now",
-    "position": "Community Leader",
-    "type": "Full-time",
-    "description": "I run community initiatives around Web3 and blockchain, coordinate collaborators, and help make technical topics easier for new builders and learners to enter."
-  },
-  {
     "name": "Universitas Muhammadiyah Jember",
     "time": "Feb 2023 — Now",
     "position": "Web Developer",
     "type": "Internship",
     "description": "I design and build web tools for academic and administrative needs, working directly with staff to turn everyday operational problems into usable interfaces."
+  },
+  {
+    "name": "AOK Foundation",
+    "time": "Jan 2021 — Now",
+    "position": "Community Leader",
+    "type": "Full-time",
+    "description": "I run community initiatives around Web3 and blockchain, coordinate collaborators, and help make technical topics easier for new builders and learners to enter."
   }
 ]
