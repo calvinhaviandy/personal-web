@@ -91,34 +91,14 @@
 }
 
 .caption {
-  display: flex;
-  min-height: 30px;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 9px 4cqw;
+  padding: 8px 4cqw;
   border-top: 1px solid rgba(255, 255, 255, 0.2);
   color: rgba(255, 255, 255, 0.64);
   font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-  font-size: clamp(11px, 1.7cqw, 12px);
+  font-size: 13px;
   letter-spacing: 0.06em;
   line-height: 1.4;
   text-transform: uppercase;
-}
-
-.caption span {
-  min-width: 0;
-}
-
-.caption span:first-child {
-  flex-shrink: 0;
-}
-
-.caption span:last-child {
-  overflow: hidden;
-  text-align: right;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 .coverBrand {
@@ -393,10 +373,4 @@
 
 .giziDevices .deviceSide {
   transform: translateY(8cqw);
-}
-
-@container (max-width: 360px) {
-  .caption span:last-child {
-    display: none;
-  }
 }

@@ -5,6 +5,11 @@ import CopyEmail from "@/app/components/CopyEmail";
 import ExperienceList from "@/app/components/ExperienceList";
 import SelectedWork from "@/app/components/SelectedWork";
 import experiences from "@/public/api/experience.json";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 const email = "calvinhaviandy@gmail.com";
 
@@ -41,7 +46,8 @@ export default function HomePage() {
               src="/image/profile/space-avatar.png"
               alt=""
               fill
-              priority
+              preload
+              fetchPriority="high"
               sizes="(max-width: 600px) 128px, 152px"
               className="portrait-image"
             />

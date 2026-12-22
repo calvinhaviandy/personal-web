@@ -1,20 +1,47 @@
 [
   {
-    "id": 2,
-    "title": "Vallerieon",
-    "slug": "vallerieon",
-    "summary": "A personal media gallery with a complete publishing workflow.",
-    "description": "A gallery for photos, videos, and music with a public experience and a separate admin panel. The project includes uploads, content editing, serverless API routes, and cloud storage through Vercel Blob.",
+    "id": 7,
+    "title": "MelodyTix",
+    "slug": "melodytix",
+    "summary": "A concert ticketing demo with event discovery, orders, and admin tools.",
+    "description": "Rebuilt from an earlier PHP version as a Next.js and React application backed by PostgreSQL. Visitors can browse demo concerts, place simulated orders, track their status, and print approved invoices; admin tools manage events and orders. No real payments are processed.",
     "cover": "",
-    "gallery": [],
-    "repository": "https://github.com/calvinhaviandy/vallerieon",
-    "website": "https://vallerieon.vercel.app",
-    "category": "Full-stack gallery",
+    "gallery": [
+      {
+        "src": "melodytix/event.webp",
+        "alt": "MelodyTix concert page with the poster, date, venue, and event description",
+        "caption": "A concert page. Every event is demo data.",
+        "width": 1600,
+        "height": 1000
+      },
+      {
+        "src": "melodytix/order.webp",
+        "alt": "MelodyTix order page showing an approved order with a print ticket button",
+        "caption": "An approved order, ready to print.",
+        "width": 1600,
+        "height": 1000
+      },
+      {
+        "src": "melodytix/admin-orders.webp",
+        "alt": "MelodyTix admin page listing three orders with approve and reject buttons",
+        "caption": "The admin view for checking orders.",
+        "width": 1600,
+        "height": 1000
+      }
+    ],
+    "repository": "https://github.com/calvinhaviandy/MelodyTix",
+    "website": "https://melodytix.vercel.app",
+    "category": "Ticketing web app",
     "year": "2026",
-    "role": "Design & development",
-    "tag": ["JavaScript", "Vercel Blob", "Serverless"],
+    "role": "Development",
+    "tag": ["Next.js", "React", "TypeScript", "PostgreSQL"],
     "featured": true,
-    "tone": "rose"
+    "tone": "yellow",
+    "story": {
+      "problem": "The first version was a PHP app. The rebuild had to keep ticket stock honest: when two people order the last ticket at the same moment, only one of them should get it.",
+      "approach": "Placing an order locks the concert, checks the stock, and saves the order in one database transaction. If an admin rejects the order, its tickets go back on sale. Only the buyer and an admin can open the uploaded proof.",
+      "result": "It is live with demo concerts and simulated payments. Browser tests cover the path from signing up to printing an approved invoice."
+    }
   },
   {
     "id": 3,
@@ -23,7 +50,29 @@
     "summary": "A nutrition app with AI meal plans, food scanning, and daily tips.",
     "description": "A React and TypeScript interface backed by Flask. It combines food data with AI-assisted meal plans, food scanning, and daily tips, using MariaDB locally and supporting PostgreSQL for deployment.",
     "cover": "",
-    "gallery": [],
+    "gallery": [
+      {
+        "src": "nutrimind/dashboard.webp",
+        "alt": "Nutrimind dashboard with calories, water, macros, a weekly chart, and today's meals",
+        "caption": "The daily summary, filled with sample data.",
+        "width": 1600,
+        "height": 1000
+      },
+      {
+        "src": "nutrimind/meal-plan.webp",
+        "alt": "Nutrimind meal plan with daily nutrition totals and a meal for each part of the day",
+        "caption": "A one-day meal plan.",
+        "width": 1600,
+        "height": 1000
+      },
+      {
+        "src": "nutrimind/reports.webp",
+        "alt": "Nutrimind weekly report with an energy chart and average macros",
+        "caption": "The weekly report.",
+        "width": 1600,
+        "height": 1000
+      }
+    ],
     "repository": "https://github.com/calvinhaviandy/nutrimind",
     "website": "",
     "category": "AI meal planner",
@@ -31,7 +80,12 @@
     "role": "Development",
     "tag": ["React", "TypeScript", "Flask", "OpenAI"],
     "featured": true,
-    "tone": "lime"
+    "tone": "lime",
+    "story": {
+      "problem": "An AI model can suggest a good meal and still make up its calories. A meal plan only helps if the numbers come from real data.",
+      "approach": "The AI can only choose from a fixed list of foods, and every calorie and macro comes from a food dataset. If it picks something outside the list, the app asks once more, then shows an error instead of a guess. Food photos work the same way: the AI names the food, the dataset supplies the numbers.",
+      "result": "The app covers accounts, a food log, water tracking, meal plans, and weekly and monthly reports. There is no public demo yet, but the code is on GitHub."
+    }
   },
   {
     "id": 4,
@@ -40,7 +94,29 @@
     "summary": "A company profile and menu for Kopi Malas Tanggul.",
     "description": "A React and TypeScript brand site for a local coffee business. Visitors can explore the drinks, find the location, and prepare an order through WhatsApp; the site does not use a checkout backend.",
     "cover": "",
-    "gallery": [],
+    "gallery": [
+      {
+        "src": "kopi-malas/home.webp",
+        "alt": "Kopi Malas home page with a large headline over a dark photo of a coffee cup",
+        "caption": "The home page.",
+        "width": 1600,
+        "height": 1000
+      },
+      {
+        "src": "kopi-malas/menu.webp",
+        "alt": "Kopi Malas menu with cards for Lanang, Robusta, and Liberika coffee",
+        "caption": "Three coffees, each with its own color.",
+        "width": 1600,
+        "height": 1000
+      },
+      {
+        "src": "kopi-malas/order.webp",
+        "alt": "Kopi Malas order form with fields for coffee, quantity, and a note",
+        "caption": "The order form that opens WhatsApp.",
+        "width": 1600,
+        "height": 1000
+      }
+    ],
     "repository": "https://github.com/calvinhaviandy/Kopi-Malas",
     "website": "",
     "category": "Brand website",
@@ -48,7 +124,56 @@
     "role": "Design & development",
     "tag": ["React", "TypeScript", "Vite", "Tailwind CSS"],
     "featured": true,
-    "tone": "coffee"
+    "tone": "coffee",
+    "story": {
+      "problem": "A small coffee shop needs a page that shows the coffee, says where to find it, and makes ordering easy, without a checkout system to look after.",
+      "approach": "The order form turns the chosen coffee, quantity, and note into a WhatsApp message. Visitors check it and send it themselves. Prices are left out on purpose, so people ask for the current one in the chat.",
+      "result": "A one-page site with the menu, order form, address, and contact details. It has no server or database to maintain."
+    }
+  },
+  {
+    "id": 2,
+    "title": "Vallerieon",
+    "slug": "vallerieon",
+    "summary": "A personal media gallery with a complete publishing workflow.",
+    "description": "A gallery for photos, videos, and music with a public experience and a separate admin panel. The project includes uploads, content editing, serverless API routes, and cloud storage through Vercel Blob.",
+    "cover": "",
+    "gallery": [
+      {
+        "src": "vallerieon/gallery.webp",
+        "alt": "Vallerieon gallery with a large framed illustration and two smaller ones beside it",
+        "caption": "The public gallery, shown with demo content.",
+        "width": 1600,
+        "height": 1000
+      },
+      {
+        "src": "vallerieon/admin.webp",
+        "alt": "Vallerieon admin panel with a music player form and a new chapter form",
+        "caption": "The admin panel for music and new chapters.",
+        "width": 1600,
+        "height": 1000
+      },
+      {
+        "src": "vallerieon/library.webp",
+        "alt": "Vallerieon admin library listing saved chapters with edit and delete buttons",
+        "caption": "Saved chapters in the library.",
+        "width": 1600,
+        "height": 1000
+      }
+    ],
+    "repository": "https://github.com/calvinhaviandy/vallerieon",
+    "website": "https://vallerieon.vercel.app",
+    "category": "Full-stack gallery",
+    "year": "2026",
+    "role": "Design & development",
+    "tag": ["JavaScript", "Vercel Blob", "Serverless"],
+    "featured": true,
+    "tone": "rose",
+    "story": {
+      "problem": "A gallery of photos, videos, and music should be easy to update without touching the code.",
+      "approach": "The public page is a carousel that works with tap, swipe, and keyboard. A separate admin panel, behind a server-side login check, handles uploads, edits, and music. Large images are shrunk and converted to WebP in the browser before they upload.",
+      "result": "It is live on Vercel, with media and content stored in Vercel Blob. The screenshots on this page use demo content."
+    }
   },
   {
     "id": 5,
@@ -85,30 +210,21 @@
     "tone": "violet"
   },
   {
-    "id": 7,
-    "title": "MelodyTix",
-    "slug": "melodytix",
-    "summary": "A concert ticketing demo with event discovery, orders, and admin tools.",
-    "description": "Rebuilt from an earlier PHP version as a Next.js and React application backed by PostgreSQL. Visitors can browse demo concerts, place simulated orders, track their status, and print approved invoices; admin tools manage events and orders. No real payments are processed.",
-    "cover": "",
-    "gallery": [],
-    "repository": "https://github.com/calvinhaviandy/MelodyTix",
-    "website": "https://melodytix.vercel.app",
-    "category": "Ticketing web app",
-    "year": "2026",
-    "role": "Development",
-    "tag": ["Next.js", "React", "TypeScript", "PostgreSQL"],
-    "featured": true,
-    "tone": "yellow"
-  },
-  {
     "id": 8,
     "title": "StreamFlix",
     "slug": "streamflix",
     "summary": "A streaming product concept focused on independent films.",
     "description": "A product design concept for an Indonesian independent-film platform. The interface gives local filmmakers a place to publish their work while keeping discovery and watching familiar for the audience.",
     "cover": "streamflix/streamflix-photo.png",
-    "gallery": [],
+    "gallery": [
+      {
+        "src": "streamflix/streamflix-photo.png",
+        "alt": "StreamFlix design board with eight mobile screens and three desktop admin screens",
+        "caption": "The full design board.",
+        "width": 1271,
+        "height": 605
+      }
+    ],
     "repository": "https://www.figma.com/design/fZbxbH3iBMpq9Rkj0mH2qi/StreamFlix?node-id=0-1&t=zbhfUnHA36igBF05-1",
     "website": "",
     "category": "Product design",
@@ -125,7 +241,15 @@
     "summary": "A nutrition-tracking mobile product concept.",
     "description": "A mobile interface concept for estimating calories, logging meals, and turning food data into useful daily guidance. The work focused on making dense nutrition information quick to read.",
     "cover": "gizitron/gizitrons.png",
-    "gallery": [],
+    "gallery": [
+      {
+        "src": "gizitron/gizitrons.png",
+        "alt": "Gizitron presentation cover with the slogan Your Health, Your Journey and nine app screens",
+        "caption": "The presentation cover from the Figma file.",
+        "width": 1280,
+        "height": 720
+      }
+    ],
     "repository": "https://www.figma.com/design/PPu8aczpqGHgnKuPKTgnn5/GIZITRONN?node-id=0-1&t=ARkTLzQ0ijWoBElF-1",
     "website": "",
     "category": "Product design",

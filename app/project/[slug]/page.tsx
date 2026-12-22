@@ -26,6 +26,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   return {
     title: project.title,
     description: project.description,
+    alternates: { canonical: `/project/${project.slug}` },
     openGraph: {
       ...sharedOpenGraph,
       title: `${project.title} — Calvin Haviandy`,
@@ -88,13 +89,7 @@ export default async function ProjectPage({ params }: Params) {
         </div>
 
         <div className="detail-visual-wrap">
-          <ProjectVisual
-            slug={project.slug}
-            title={project.title}
-            category={project.category}
-            year={project.year}
-            cover={project.cover}
-          />
+          <ProjectVisual slug={project.slug} title={project.title} cover={project.cover} eager />
         </div>
 
         <div className="detail-body">
@@ -119,18 +114,42 @@ export default async function ProjectPage({ params }: Params) {
           <p className="detail-description">{project.description}</p>
         </div>
 
-        {project.gallery.length > 0 && (
-          <div className="detail-gallery">
-            {project.gallery.map((image) => (
-              <Image
-                key={image}
-                src={`/image/project/${image}`}
-                alt={`${project.title} interface preview`}
-                width={1200}
-                height={900}
-              />
-            ))}
+        {project.story && (
+          <div className="detail-story">
+            <section>
+              <h2>The problem</h2>
+              <p>{project.story.problem}</p>
+            </section>
+            <section>
+              <h2>What I did</h2>
+              <p>{project.story.approach}</p>
+            </section>
+            <section>
+              <h2>Where it is now</h2>
+              <p>{project.story.result}</p>
+            </section>
           </div>
+        )}
+
+        {project.gallery.length > 0 && (
+          <section className="detail-gallery" aria-label={`${project.title} screens`}>
+            {project.gallery.map((image, index) => (
+              <figure key={image.src}>
+                <Image
+                  src={`/image/project/${image.src}`}
+                  alt={image.alt}
+                  width={image.width}
+                  height={image.height}
+                  sizes={
+                    index === 0
+                      ? "(max-width: 1200px) 100vw, 1120px"
+                      : "(max-width: 839px) 100vw, 550px"
+                  }
+                />
+                <figcaption>{image.caption}</figcaption>
+              </figure>
+            ))}
+          </section>
         )}
       </div>
 
