@@ -12,7 +12,11 @@ export default function ExperienceList({ items }: { items: ExperienceItem[] }) {
   return (
     <div className="experience-list">
       {items.map((experience, index) => (
-        <details className="experience-item" key={`${experience.name}-${experience.position}`}>
+        <details
+          className="experience-item"
+          key={`${experience.name}-${experience.position}`}
+          open={index === 0}
+        >
           <summary>
             <span className="experience-number">{String(index + 1).padStart(2, "0")}</span>
             <span className="experience-identity">

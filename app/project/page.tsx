@@ -10,6 +10,7 @@ const description = "Websites, tools, and product ideas by Calvin Haviandy.";
 export const metadata: Metadata = {
   title: "Projects",
   description,
+  alternates: { canonical: "/project" },
   openGraph: {
     ...sharedOpenGraph,
     title: "Projects — Calvin Haviandy",
@@ -38,7 +39,13 @@ export default function ProjectsPage() {
 
         <div className="archive-list">
           {projects.map((project, index) => (
-            <ProjectCard project={project} index={index} headingLevel="h2" key={project.slug} />
+            <ProjectCard
+              project={project}
+              index={index}
+              headingLevel="h2"
+              eager={index === 0}
+              key={project.slug}
+            />
           ))}
         </div>
 
