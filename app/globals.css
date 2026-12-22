@@ -241,17 +241,6 @@ html:not([data-gsap-ui]) .header-links a:focus-visible {
   text-align: center;
 }
 
-.section-label,
-.project-detail-label,
-.detail-meta dt,
-.archive-meta {
-  font-family: var(--font-sans), Arial, sans-serif;
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: 0.05em;
-  line-height: 1.6;
-}
-
 /*
  * The project orbit. ProjectOrbit.tsx turns `--orbit`; everything else follows from it.
  * Lengths are shares of `--span`, the radius of the outermost lane.
@@ -534,20 +523,6 @@ html:not([data-gsap-ui]) .orbit-toggle {
   scroll-margin-top: 90px;
 }
 
-.section-label {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  padding-bottom: 14px;
-  border-bottom: 1px solid var(--line);
-  color: var(--faint);
-}
-
-.section-label span:last-child {
-  text-align: right;
-}
-
 .project-list,
 .experience-list {
   margin-top: 23px;
@@ -636,13 +611,13 @@ html:not([data-gsap-ui]) .social-link:focus-visible {
   letter-spacing: -0.02em;
   line-height: 1.25;
 }
-.work-card-heading .planet-art {
+:is(.work-card-heading, .next-project) .planet-art {
   display: inline-block;
   width: 0.95em;
   margin-right: 0.5em;
   vertical-align: -0.1em;
 }
-.work-card-heading .planet-art:has(.planet-ring) {
+:is(.work-card-heading, .next-project) .planet-art:has(.planet-ring) {
   margin-inline: 0.26em 0.72em;
 }
 .work-card-arrow {
@@ -971,10 +946,10 @@ html:has(.sky-view[open]) .site-footer {
   flex-shrink: 0;
 }
 
-/* Archive and details share the homepage's compact content width. */
-.archive-content {
-  padding-top: 72px;
-  padding-bottom: 110px;
+/* The project list, the project pages, and the 404 page. */
+.archive-content,
+.detail-content {
+  padding-block: 40px 96px;
 }
 .back-link {
   display: inline-flex;
@@ -988,66 +963,60 @@ html:not([data-gsap-ui]) .back-link:hover,
 html:not([data-gsap-ui]) .back-link:focus-visible {
   color: var(--white);
 }
-.archive-heading {
-  margin: 51px 0 0;
-  font-family: var(--font-sans), Arial, sans-serif;
-  font-size: clamp(48px, 9vw, 78px);
+.page-heading {
+  margin: 36px 0 0;
+  overflow-wrap: anywhere;
+  font-size: clamp(40px, 13vw, 78px);
   font-weight: 400;
   letter-spacing: -0.04em;
-  line-height: 1.02;
+  line-height: 1.04;
 }
-.archive-intro {
-  max-width: 560px;
+.archive-intro,
+.detail-summary {
+  max-width: 620px;
   margin: 20px 0 0;
   color: var(--muted);
-  font-size: 16px;
-  line-height: 1.6;
+  font-size: clamp(17px, 3vw, 20px);
+  line-height: 1.5;
+  text-wrap: pretty;
 }
 .archive-list {
-  margin-top: 34px;
+  margin-top: 48px;
 }
 .archive-end {
-  margin-top: 34px;
-  padding-top: 21px;
-  border-top: 1px solid var(--line);
+  margin: 56px 0 0;
   color: var(--muted);
-  font-size: 15px;
+  font-size: 17px;
   line-height: 1.6;
 }
 .archive-end a {
   color: var(--white);
   text-decoration: underline;
-  text-underline-offset: 4px;
+  text-decoration-color: var(--faint);
+  text-underline-offset: 6px;
+}
+.archive-end .ui-icon {
+  margin-left: 6px;
+}
+.archive-end a:hover {
+  text-decoration-color: var(--white);
 }
 
 .not-found-content {
   min-height: calc(100svh - 151px);
 }
 
-.detail-content {
-  padding-top: 45px;
-  padding-bottom: 95px;
+.detail-planet {
+  --size: 84px;
+  width: var(--size);
+  margin-top: 28px;
 }
-.project-detail-label {
-  margin: 63px 0 0;
-  color: var(--faint);
+/* The ring reaches past the planet, so it needs room on both sides. */
+.detail-planet:has(.planet-ring) {
+  margin-inline: calc(var(--size) * 0.28);
 }
-.detail-heading {
-  max-width: 100%;
-  margin: 15px 0 0;
-  overflow-wrap: anywhere;
-  font-family: var(--font-sans), Arial, sans-serif;
-  font-size: clamp(40px, 9vw, 74px);
-  font-weight: 500;
-  letter-spacing: -0.035em;
-  line-height: 1.08;
-}
-.detail-summary {
-  max-width: 650px;
-  margin: 22px 0 0;
-  color: var(--muted);
-  font-size: clamp(17px, 3vw, 21px);
-  line-height: 1.5;
+.detail-planet + .page-heading {
+  margin-top: 24px;
 }
 .detail-actions {
   display: flex;
@@ -1080,64 +1049,49 @@ html:not([data-gsap-ui]) .detail-action.primary:focus-visible {
   background: var(--black);
   color: var(--white);
 }
-.detail-visual-wrap {
-  margin-top: 56px;
-}
-.detail-body {
+.detail-lead {
   display: grid;
-  margin-top: 65px;
-  grid-template-columns: 220px 1fr;
-  gap: 55px;
+  margin-top: 56px;
+  gap: 28px;
 }
 .detail-meta {
+  display: grid;
   margin: 0;
-  border-top: 1px solid var(--line);
-}
-.detail-meta > div {
-  padding: 15px 0;
-  border-bottom: 1px solid var(--line);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 24px;
 }
 .detail-meta dt {
   color: var(--faint);
-  text-transform: uppercase;
+  font-size: 14px;
 }
 .detail-meta dd {
-  margin: 4px 0 0;
-  font-size: 15px;
+  margin: 3px 0 0;
+  font-size: 16px;
   line-height: 1.5;
 }
-.detail-description {
-  margin: 0;
-  color: var(--muted);
-  font-size: clamp(17px, 3vw, 21px);
-  line-height: 1.6;
-}
 .detail-story {
-  margin-top: 56px;
-  border-top: 1px solid var(--line);
-}
-.detail-story section {
   display: grid;
-  padding: 24px 0;
-  grid-template-columns: 220px 1fr;
-  gap: 55px;
-  border-bottom: 1px solid var(--line);
+  margin-top: 64px;
+  gap: 40px;
 }
 .detail-story h2 {
   margin: 0;
-  font-size: 18px;
+  font-size: 20px;
   font-weight: 500;
+  letter-spacing: -0.01em;
   line-height: 1.4;
 }
 .detail-story p {
-  margin: 0;
+  max-width: 640px;
+  margin: 8px 0 0;
   color: var(--muted);
-  font-size: 16px;
-  line-height: 1.65;
+  font-size: 17px;
+  line-height: 1.6;
+  text-wrap: pretty;
 }
 .detail-gallery {
   display: grid;
-  margin-top: 56px;
+  margin-top: 72px;
   gap: 28px 24px;
 }
 .detail-gallery figure {
@@ -1147,69 +1101,45 @@ html:not([data-gsap-ui]) .detail-action.primary:focus-visible {
 .detail-gallery figcaption {
   margin-top: 10px;
   color: var(--muted);
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.5;
 }
 .detail-gallery img {
   display: block;
   width: 100%;
   height: auto;
-  border: 1px solid var(--line);
 }
 .next-project {
   display: flex;
   width: min(100% - 40px, 760px);
-  min-height: 160px;
-  margin: 0 auto 100px;
-  padding: 24px 26px;
-  align-items: center;
+  margin: 0 auto;
+  padding: 36px 0 48px;
+  align-items: end;
   justify-content: space-between;
   gap: 20px;
-  border: 1px solid var(--line);
-  background: var(--black);
-}
-html:not([data-gsap-ui]) .next-project:hover,
-html:not([data-gsap-ui]) .next-project:focus-visible {
-  background: var(--white);
-  color: var(--black);
-}
-.next-project > span:first-child {
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
-  gap: 12px;
+  border-top: 1px solid var(--line);
 }
 .next-project small {
-  color: var(--faint);
-  font:
-    13px ui-monospace,
-    SFMono-Regular,
-    Consolas,
-    monospace;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  display: block;
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 15px;
 }
 .next-project strong {
+  display: block;
   overflow-wrap: anywhere;
-  font-family: var(--font-sans), Arial, sans-serif;
-  font-size: clamp(24px, 4.5vw, 36px);
+  font-size: clamp(28px, 4.5vw, 36px);
   font-weight: 500;
   letter-spacing: -0.025em;
   line-height: 1.15;
 }
-.next-project > span:last-child {
+.next-project-arrow {
   font-size: 28px;
 }
-html:not([data-gsap-ui]) .next-project:hover small,
-html:not([data-gsap-ui]) .next-project:focus-visible small {
-  color: rgba(0, 0, 0, 0.55);
-}
 
-/* Project previews break out of the 760px text column to match the header width. */
 @media (min-width: 840px) {
-  .project-list,
-  .archive-list,
-  .detail-gallery {
+  /* Project previews break out of the 760px text column to match the header width. */
+  .project-list {
     --wide: min(100vw - 80px, 1120px);
     width: var(--wide);
     margin-inline: calc(50% - var(--wide) / 2);
@@ -1248,7 +1178,56 @@ html:not([data-gsap-ui]) .next-project:focus-visible small {
     left: calc(var(--picture) + 36px);
     margin: 0;
   }
+  /* These pages use the header's edges and the same two columns as the home page. */
+  .archive-content,
+  .detail-content,
+  .next-project {
+    width: min(100% - 80px, 1120px);
+  }
+  .detail-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 48px;
+  }
+  .detail-header > * {
+    grid-column: 1;
+  }
+  .detail-planet {
+    --size: clamp(190px, 21vw, 264px);
+    margin-top: 0;
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    align-self: center;
+  }
+  .detail-planet + .page-heading {
+    margin-top: 36px;
+  }
+  .detail-lead {
+    grid-template-columns: minmax(0, 0.66fr) minmax(0, 0.34fr);
+    align-items: end;
+    gap: 36px;
+  }
+  .detail-meta {
+    grid-template-columns: 1fr;
+  }
+  .detail-story {
+    margin-top: 88px;
+    gap: 48px;
+  }
+  .detail-story section {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.72fr);
+    column-gap: 36px;
+  }
+  .detail-story p {
+    margin: 0;
+  }
+  .detail-story .detail-description {
+    font-size: 21px;
+    line-height: 1.55;
+  }
   .detail-gallery {
+    margin-top: 96px;
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .detail-gallery figure:first-child {
@@ -1305,6 +1284,19 @@ html:not([data-gsap-ui]) .next-project:focus-visible small {
   }
 }
 
+/* Coming from the orbit, the project's planet grows into its page. */
+@media (prefers-reduced-motion: no-preference) {
+  .detail-planet {
+    animation: planet-arrive 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+}
+@keyframes planet-arrive {
+  from {
+    opacity: 0;
+    scale: 0.4;
+  }
+}
+
 @keyframes intro-rise {
   from {
     opacity: 0;
@@ -1324,7 +1316,6 @@ html:not([data-gsap-ui]) .next-project:focus-visible small {
 @media (prefers-reduced-motion: no-preference) {
   html:not([data-gsap-ui])
     :is(
-      .section-label,
       .section-title,
       .section-intro,
       .project-list .work-card,
@@ -1414,9 +1405,6 @@ html:not([data-gsap-ui]) .next-project:focus-visible small {
     padding-top: 40px;
     padding-bottom: 50px;
   }
-  .section-label {
-    letter-spacing: 0.035em;
-  }
   .project-list,
   .archive-list {
     grid-template-columns: minmax(0, 1fr);
@@ -1444,20 +1432,6 @@ html:not([data-gsap-ui]) .next-project:focus-visible small {
     width: min(100% - 40px, 1120px);
     flex-direction: column;
     align-items: stretch;
-  }
-  .archive-content {
-    padding-top: 40px;
-  }
-  .detail-content {
-    padding-top: 34px;
-  }
-  .detail-body {
-    grid-template-columns: 1fr;
-    gap: 25px;
-  }
-  .detail-story section {
-    grid-template-columns: 1fr;
-    gap: 8px;
   }
   .detail-actions {
     flex-direction: column;

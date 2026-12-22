@@ -53,11 +53,11 @@ There is also a `Dockerfile` and `docker-compose.yml` if you'd rather run it in 
 | Copy email button                   | `app/components/CopyEmail.tsx`        |
 | Link preview image (shared links)   | `public/image/og.png`                 |
 | Shared link preview settings        | `app/data/site.ts`                    |
-| Planets on the home page            | `app/components/ProjectPlanet.tsx`    |
+| Each project's planet               | `app/components/ProjectPlanet.tsx`    |
 | 404 page                            | `app/not-found.tsx`                   |
 | Search engine files                 | `app/robots.ts`, `app/sitemap.ts`     |
 
-To add a project, add an entry to `project.json` and put its images in `public/image/project/`. The order in that file is the order on the site. A project without an image gets a plain text cover, and `story` and `gallery` are optional extras for its page. Featured projects orbit the avatar on the home page; one without a drawing in `ProjectPlanet.tsx` gets a plain gray planet.
+To add a project, add an entry to `project.json` and put its images in `public/image/project/`. The order in that file is the order on the site. A project without an image gets a plain text cover, and `story` and `gallery` are optional extras for its page. Featured projects orbit the avatar on the home page; one without a drawing in `ProjectPlanet.tsx` gets a plain gray planet there, and no planet on its card or page.
 
 ## Notes
 

@@ -26,15 +26,12 @@ export default function ProjectsPage() {
         <Link href="/#work" className="back-link">
           <Icon name="arrow-left" /> Back to home
         </Link>
-        <div className="section-label archive-meta">
-          <span>ALL PROJECTS</span>
-          <span>{String(projects.length).padStart(2, "0")} ENTRIES</span>
-        </div>
-        <h1 className="archive-heading">
+        <h1 className="page-heading">
           The work<span className="title-period">.</span>
         </h1>
         <p className="archive-intro">
-          Websites, tools, and product ideas. Click through to see what went into each one.
+          All {projects.length} projects: websites, tools, and product ideas. Click through to see
+          what went into each one.
         </p>
 
         <div className="archive-list">
@@ -55,7 +52,8 @@ export default function ProjectsPage() {
             target="_blank"
             rel="noreferrer"
           >
-            GitHub <Icon name="arrow-up-right" />
+            GitHub
+            <Icon name="arrow-up-right" />
           </Link>
         </p>
       </div>

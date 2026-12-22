@@ -56,6 +56,50 @@ const surfaces: Record<string, { base: string; surface: ReactNode; ring?: string
       </g>
     ),
   },
+  // The three corner marks of a QR code
+  "qr-attendance": {
+    base: "#efefef",
+    surface: (
+      <g fill="#1d1d1d">
+        <path
+          fillRule="evenodd"
+          d="M20 20H44V44H20ZM25 25V39H39V25ZM56 20H80V44H56ZM61 25V39H75V25ZM20 56H44V80H20ZM25 61V75H39V61Z"
+        />
+        <path d="M29 29h6v6h-6ZM65 29h6v6h-6ZM29 65h6v6h-6ZM56 56h8v8h-8ZM72 56h8v8h-8ZM64 64h8v8h-8ZM56 72h8v8h-8ZM72 72h8v8h-8Z" />
+      </g>
+    ),
+  },
+  // One bill, cut into shares
+  splitthebill: {
+    base: "#6b4fd8",
+    surface: (
+      <g transform="rotate(24 50 50)">
+        <path d="M50 50V-20H120V50Z" fill="#ff8f5a" />
+        <path d="M50 50H120V120H50Z" fill="#a693f2" />
+        <path d="M50-20V120M50 50H120" stroke="#1d1147" strokeWidth="5" />
+      </g>
+    ),
+  },
+  // A strip of film
+  streamflix: {
+    base: "#2b43a8",
+    surface: (
+      <g transform="rotate(-18 50 50)">
+        <path d="M-20 30H120V70H-20Z" fill="#f6b73c" />
+        <path d="M-20 37H120M-20 63H120" stroke="#2b43a8" strokeWidth="6" strokeDasharray="7 7" />
+      </g>
+    ),
+  },
+  // The app's calorie ring
+  gizitron: {
+    base: "#bdeaf8",
+    surface: (
+      <g fill="none" strokeWidth="10">
+        <circle cx="50" cy="50" r="25" stroke="#8cc4de" />
+        <path d="M50 25A25 25 0 1 1 25 50" stroke="#0a6fb8" strokeLinecap="round" />
+      </g>
+    ),
+  },
 };
 
 const plain = { base: "#8b8b8b", surface: null, ring: undefined };

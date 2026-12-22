@@ -11,7 +11,7 @@ gsap.registerPlugin(useGSAP, ScrollToPlugin, ScrollTrigger);
 // Keep in sync with the pre-hide selector list in globals.css. The first two cards on the
 // projects page are visible on load, so they are left out: hiding them delays the first paint.
 const REVEAL_TARGETS =
-  ".section-label, .section-title, .section-intro, .project-list .work-card, .archive-list .work-card:nth-child(n + 3), .archive-link, .about-copy, .experience-item, .contact-section > *";
+  ".section-title, .section-intro, .project-list .work-card, .archive-list .work-card:nth-child(n + 3), .archive-link, .about-copy, .experience-item, .contact-section > *";
 
 type Paint = { target: HTMLElement; rest: gsap.TweenVars; active: gsap.TweenVars };
 type Interaction = {
@@ -143,7 +143,7 @@ export default function MotionController() {
             }),
           );
 
-          select(".contact-link, .detail-action, .next-project").forEach((link) => {
+          select(".contact-link, .detail-action").forEach((link) => {
             const primary = link.matches(".contact-link, .detail-action.primary");
             const rest = {
               backgroundColor: primary ? "#fff" : "#000",
@@ -154,15 +154,11 @@ export default function MotionController() {
               color: primary ? "#fff" : "#000",
             };
             const paints: Paint[] = [{ target: link, rest, active }];
-            const small = link.querySelector<HTMLElement>("small");
-            if (small)
-              paints.push({
-                target: small,
-                rest: { color: "rgba(255,255,255,.48)" },
-                active: { color: "rgba(0,0,0,.55)" },
-              });
             bind(link, { paints });
           });
+          select(".next-project").forEach((link) =>
+            bind(link, { arrow: link.querySelector<HTMLElement>(".next-project-arrow") }),
+          );
           select(".header-links a").forEach((link) =>
             bind(link, {
               paints: [{ target: link, rest: { opacity: 1 }, active: { opacity: 0.62 } }],
