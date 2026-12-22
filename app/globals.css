@@ -381,6 +381,7 @@ html:not([data-gsap-ui]) .header-links a:focus-visible {
   text-align: center;
   white-space: nowrap;
   transform: translateX(-50%);
+  transition: opacity 0.2s;
 }
 .planet-label strong {
   font-weight: 500;
@@ -523,7 +524,6 @@ html:not([data-gsap-ui]) .orbit-toggle {
   scroll-margin-top: 90px;
 }
 
-.project-list,
 .experience-list {
   margin-top: 23px;
 }
@@ -573,7 +573,6 @@ html:not([data-gsap-ui]) .social-link:focus-visible {
   line-height: 1.6;
 }
 
-.project-list,
 .archive-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -662,6 +661,252 @@ html:not([data-gsap-ui]) .work-card-external:focus-visible {
 }
 .archive-link:hover {
   text-decoration-color: var(--white);
+}
+
+/*
+ * The trip past the featured projects. Without motion or scripts it is a plain list. Otherwise the
+ * section is several screens tall and ProjectJourney.tsx turns the scroll into a flight.
+ */
+.journey {
+  position: relative;
+  width: min(100% - 40px, 760px);
+  margin-inline: auto;
+  padding-top: 72px;
+}
+.journey-landing {
+  position: absolute;
+  top: 0;
+}
+.stop {
+  position: relative;
+  margin-top: 56px;
+}
+.stop-frame {
+  display: grid;
+  gap: 24px;
+}
+.stop-planet {
+  display: none;
+}
+.stop-copy h3 {
+  margin: 0;
+  font-size: clamp(40px, 5.6vw, 80px);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+}
+.stop-copy p {
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: clamp(17px, 1.5vw, 19px);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.stop-links {
+  display: flex;
+  margin-top: 24px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 22px;
+}
+.stop-board {
+  padding: 8px;
+  border-radius: 14px;
+  background: var(--frame, #8b8b8b);
+}
+.stop-board > * {
+  border-radius: 7px;
+}
+.stop-links .work-card-external {
+  margin: 0;
+  align-self: center;
+}
+.journey-end {
+  padding-block: 8px 40px;
+}
+.next-planets {
+  display: grid;
+  max-width: 640px;
+  margin: 40px 0 0;
+  padding: 0;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  list-style: none;
+}
+.next-planets a {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  font-size: 15px;
+  line-height: 1.35;
+  text-align: center;
+}
+.next-planets .planet-art {
+  width: min(64px, 72%);
+  margin-inline: auto;
+  transition: scale 0.25s cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+@media (hover: hover) {
+  .next-planets a:hover .planet-art {
+    scale: 1.1;
+  }
+}
+@media (min-width: 840px) {
+  .journey,
+  .home-page .journey-end {
+    width: min(100% - 80px, 1120px);
+  }
+  .stop {
+    margin-top: 72px;
+  }
+  .stop-frame {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    align-items: center;
+    gap: 36px;
+  }
+}
+
+/* Must match FLIGHT in ProjectJourney.tsx. */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) and (min-height: 500px) {
+  .journey {
+    --leg: 110svh;
+    --horizon: 80svh;
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: calc(var(--trip) * var(--leg) + 100lvh);
+    padding: 0;
+    pointer-events: none;
+  }
+  /* Waits behind the last planet and comes into view as the ground falls away. */
+  .journey-end {
+    margin-top: -50lvh;
+  }
+  .journey-landing {
+    top: calc(var(--landed) * var(--leg));
+  }
+  .journey-stage {
+    position: sticky;
+    top: 0;
+    /* The tallest the window gets, so no gap opens when a phone hides its toolbar. */
+    height: 100lvh;
+    clip-path: inset(-150lvh 0 0);
+  }
+  /* The planets on stage have taken over from the ones around the avatar. */
+  .orbit-system[data-away] .planet-link {
+    pointer-events: none;
+  }
+  .orbit-system[data-away] .planet-label {
+    opacity: 0;
+  }
+  .orbit-system[data-away="gone"] .planet-art {
+    visibility: hidden;
+  }
+  .journey-intro {
+    position: absolute;
+    top: 38svh;
+    right: 0;
+    left: 0;
+    width: min(100% - 40px, 1120px);
+    margin-inline: auto;
+  }
+  .stop {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 100svh;
+    margin: 0;
+  }
+  .stop[data-landed] :is(.stop-copy, .stop-visual) {
+    pointer-events: auto;
+  }
+  .stop-frame {
+    display: flex;
+    height: var(--horizon);
+    padding: 13svh 20px 32px;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 26px;
+  }
+  .stop-copy {
+    position: relative;
+    z-index: 2;
+    opacity: 0;
+  }
+  /* Behind the planet, so it can come up from under the horizon. Gives way when space is tight. */
+  .stop-visual {
+    position: relative;
+    display: grid;
+    min-height: 0;
+    flex: 0 1 calc((100vw - 40px) / 1.6);
+    container-type: size;
+    justify-items: center;
+    align-items: end;
+    visibility: hidden;
+  }
+  .stop-board {
+    position: relative;
+    width: min(100cqw, 100cqh * 1.6);
+  }
+  /* Two posts that reach down into the ground. */
+  .stop-board::before,
+  .stop-board::after {
+    position: absolute;
+    top: 100%;
+    left: 12%;
+    width: 8px;
+    height: 60svh;
+    background: var(--frame, #8b8b8b);
+    content: "";
+  }
+  .stop-board::after {
+    right: 12%;
+    left: auto;
+  }
+  .stop-planet {
+    position: absolute;
+    z-index: 1;
+    /* Must match SKY_ABOVE in ProjectJourney.tsx. */
+    top: -150lvh;
+    left: 0;
+    display: block;
+    width: 100%;
+    max-width: none;
+    height: 250lvh;
+  }
+  /* Not placed yet. */
+  .stop-planet > :not([transform]) {
+    display: none;
+  }
+}
+@media (min-width: 840px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) and (min-height: 500px) {
+  .journey {
+    --horizon: 72svh;
+    width: 100%;
+  }
+  .journey-intro {
+    width: min(100% - 80px, 1120px);
+  }
+  .stop-frame {
+    width: min(100% - 80px, 1120px);
+    margin-inline: auto;
+    padding: 72px 0 min(7svh, 62px);
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+  }
+  .stop-copy {
+    flex: 0 1 38%;
+  }
+  .stop-visual {
+    width: min(57%, 660px, (var(--horizon) - 158px) * 1.6);
+    flex: none;
+    align-self: flex-end;
+    container-type: normal;
+  }
+  .stop-board {
+    width: 100%;
+  }
 }
 
 .about-copy {
@@ -1138,45 +1383,8 @@ html:not([data-gsap-ui]) .detail-action.primary:focus-visible {
 }
 
 @media (min-width: 840px) {
-  /* Project previews break out of the 760px text column to match the header width. */
-  .project-list {
-    --wide: min(100vw - 80px, 1120px);
-    width: var(--wide);
-    margin-inline: calc(50% - var(--wide) / 2);
-  }
-  .project-list,
   .archive-list {
     gap: 44px 24px;
-  }
-  .project-list {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-  /* The lead project: picture on the left, everything about it on the right. */
-  .work-card-wide {
-    --picture: calc((100% - 36px) * 0.66);
-    position: relative;
-    grid-column: 1 / -1;
-  }
-  .work-card-wide .work-card-main {
-    display: grid;
-    grid-template-columns: var(--picture) minmax(0, 1fr);
-    align-items: end;
-    gap: 36px;
-  }
-  .work-card-wide .work-card-copy {
-    padding-bottom: 48px;
-  }
-  .work-card-wide .work-card-heading :is(h2, h3) {
-    font-size: 36px;
-  }
-  .work-card-wide .work-card-copy > p:not(.work-card-meta) {
-    font-size: 18px;
-  }
-  .work-card-wide .work-card-external {
-    position: absolute;
-    bottom: 0;
-    left: calc(var(--picture) + 36px);
-    margin: 0;
   }
   /* These pages use the header's edges and the same two columns as the home page. */
   .archive-content,
@@ -1239,10 +1447,6 @@ html:not([data-gsap-ui]) .detail-action.primary:focus-visible {
 @media (min-width: 960px) {
   .home-page .content-section:not(.contact-section) {
     width: min(100% - 80px, 1120px);
-  }
-  .home-page .project-list {
-    width: 100%;
-    margin-inline: 0;
   }
   #about,
   #experience {
@@ -1318,7 +1522,6 @@ html:not([data-gsap-ui]) .detail-action.primary:focus-visible {
     :is(
       .section-title,
       .section-intro,
-      .project-list .work-card,
       .archive-list .work-card:nth-child(n + 3),
       .archive-link,
       .about-copy,
@@ -1405,7 +1608,6 @@ html:not([data-gsap-ui]) .detail-action.primary:focus-visible {
     padding-top: 40px;
     padding-bottom: 50px;
   }
-  .project-list,
   .archive-list {
     grid-template-columns: minmax(0, 1fr);
     gap: 36px;

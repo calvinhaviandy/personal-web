@@ -53,14 +53,17 @@ There is also a `Dockerfile` and `docker-compose.yml` if you'd rather run it in 
 | Copy email button                   | `app/components/CopyEmail.tsx`        |
 | Link preview image (shared links)   | `public/image/og.png`                 |
 | Shared link preview settings        | `app/data/site.ts`                    |
+| Flight past the featured projects   | `app/components/ProjectJourney.tsx`   |
 | Each project's planet               | `app/components/ProjectPlanet.tsx`    |
+| What stands on each planet          | `app/components/PlanetGround.tsx`     |
 | 404 page                            | `app/not-found.tsx`                   |
 | Search engine files                 | `app/robots.ts`, `app/sitemap.ts`     |
 
-To add a project, add an entry to `project.json` and put its images in `public/image/project/`. The order in that file is the order on the site. A project without an image gets a plain text cover, and `story` and `gallery` are optional extras for its page. Featured projects orbit the avatar on the home page; one without a drawing in `ProjectPlanet.tsx` gets a plain gray planet there, and no planet on its card or page.
+To add a project, add an entry to `project.json` and put its images in `public/image/project/`. The order in that file is the order on the site. A project without an image gets a plain text cover, and `story` and `gallery` are optional extras for its page. Featured projects orbit the avatar on the home page; one without a drawing in `ProjectPlanet.tsx` gets a plain gray planet there, and no planet on its card or page. Scrolling the home page flies those planets out of their orbit and lands on each one in turn. The ground stays bare until you add something to `PlanetGround.tsx`. The other projects wait as planets at the end of the flight.
 
 ## Notes
 
+- The flight on the home page becomes a plain list for people who prefer reduced motion, without JavaScript, and on very short screens such as a phone held sideways.
 - The site is black and white on purpose. The project previews and planets are the only color.
 - The stars are the real ones over Jember, where they are right now, and they turn with the Earth. To use another place, change the coordinates and time zone in `app/lib/sky.ts` and the place name in `SkyView.tsx`. Planets and the moon are not included.
 - The star list goes down to magnitude 4.3. It and the constellation lines come from [d3-celestial](https://github.com/ofrohn/d3-celestial) (BSD license in `app/data/sky/LICENSE.txt`), moved to where the stars stand in 2027.

@@ -89,6 +89,24 @@
   object-position: center top;
 }
 
+.board .artwork:has(.browser) {
+  aspect-ratio: 16 / 9;
+}
+.board .browser {
+  inset: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.board .browserBar {
+  display: none;
+}
+/* Pushes the scrollbar in the screenshots out of the picture. */
+.board .captureImage {
+  transform: scale(1.025);
+  transform-origin: 0 0;
+}
+
 .coverBrand {
   display: block;
   font-family: var(--font-archia-bold), Arial, sans-serif;

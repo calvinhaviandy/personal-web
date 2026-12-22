@@ -1,24 +1,29 @@
 import Link from "next/link";
-import ProjectCard from "./ProjectCard";
+import ProjectJourney from "./ProjectJourney";
+import ProjectPlanet from "./ProjectPlanet";
 import { featuredProjects, projects } from "@/app/data/projects";
+
+const otherProjects = projects.filter((project) => !project.featured);
 
 export default function SelectedWork() {
   return (
-    <section id="work" className="content-section" aria-labelledby="work-title">
-      <h2 id="work-title" className="section-title">
-        Things I&apos;ve built<span className="title-period">.</span>
-      </h2>
-      <p className="section-intro">A few projects from code, design, and everything in between.</p>
-
-      <div className="project-list">
-        {featuredProjects.map((project, index) => (
-          <ProjectCard project={project} wide={index === 0} key={project.slug} />
-        ))}
+    <>
+      <ProjectJourney projects={featuredProjects} />
+      <div className="content-section journey-end">
+        <ul className="next-planets" aria-label="More projects">
+          {otherProjects.map(({ slug, title }) => (
+            <li key={slug}>
+              <Link href={`/project/${slug}`}>
+                <ProjectPlanet slug={slug} place="next" />
+                {title}
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <Link href="/project" className="archive-link">
+          View all {projects.length} projects
+        </Link>
       </div>
-
-      <Link href="/project" className="archive-link">
-        View all {projects.length} projects
-      </Link>
-    </section>
+    </>
   );
 }
