@@ -2,7 +2,6 @@
   width: 100%;
   min-width: 0;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.2);
   color: #fff;
   background: #000;
   font-family: var(--font-outfit), Arial, sans-serif;
@@ -88,17 +87,6 @@
 .captureImage {
   object-fit: cover;
   object-position: center top;
-}
-
-.caption {
-  padding: 8px 4cqw;
-  border-top: 1px solid rgba(255, 255, 255, 0.2);
-  color: rgba(255, 255, 255, 0.64);
-  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-  font-size: 13px;
-  letter-spacing: 0.06em;
-  line-height: 1.4;
-  text-transform: uppercase;
 }
 
 .coverBrand {

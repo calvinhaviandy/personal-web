@@ -41,7 +41,6 @@ export default function ProjectsPage() {
           {projects.map((project, index) => (
             <ProjectCard
               project={project}
-              index={index}
               headingLevel="h2"
               eager={index === 0}
               key={project.slug}

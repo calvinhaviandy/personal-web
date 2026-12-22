@@ -3,7 +3,9 @@ import Link from "next/link";
 import Icon from "@/app/components/Icon";
 import CopyEmail from "@/app/components/CopyEmail";
 import ExperienceList from "@/app/components/ExperienceList";
+import ProjectOrbit from "@/app/components/ProjectOrbit";
 import SelectedWork from "@/app/components/SelectedWork";
+import { featuredProjects } from "@/app/data/projects";
 import experiences from "@/public/api/experience.json";
 import type { Metadata } from "next";
 
@@ -19,47 +21,28 @@ const socialLinks = [
   { label: "Instagram", icon: "instagram", href: "https://www.instagram.com/calvinhaviandy/" },
 ] as const;
 
-const toolkit = ["TypeScript", "React", "Next.js", "Laravel", "Figma"];
-
 export default function HomePage() {
   return (
     <main id="top" className="home-page">
       <section className="hero" aria-labelledby="hero-title">
-        <div className="hero-meta">
-          <span>PORTFOLIO / 2026</span>
-          <span>BASED IN INDONESIA</span>
-        </div>
+        <ProjectOrbit
+          projects={featuredProjects.map(({ slug, title, category }) => ({
+            slug,
+            title,
+            category,
+          }))}
+        >
+          <Image
+            src="/image/profile/space-avatar.png"
+            alt=""
+            fill
+            preload
+            fetchPriority="high"
+            sizes="(max-width: 839px) 180px, 330px"
+            className="portrait-image"
+          />
+        </ProjectOrbit>
 
-        <div className="portrait-orbit" aria-hidden="true">
-          <span className="orbit-plane orbit-plane-one">
-            <span className="orbit-rotor">
-              <span className="orbit-marker" />
-            </span>
-          </span>
-          <span className="orbit-plane orbit-plane-two">
-            <span className="orbit-rotor">
-              <span className="orbit-marker orbit-marker-two" />
-            </span>
-          </span>
-          <div className="portrait-core">
-            <Image
-              src="/image/profile/space-avatar.png"
-              alt=""
-              fill
-              preload
-              fetchPriority="high"
-              sizes="(max-width: 600px) 128px, 152px"
-              className="portrait-image"
-            />
-          </div>
-        </div>
-
-        <p className="hero-kicker">
-          <span className="small-star" aria-hidden="true">
-            <Icon name="sparkle" />
-          </span>{" "}
-          FULL-STACK DEVELOPER & DESIGNER
-        </p>
         <h1 id="hero-title">
           <span className="hero-line">
             <span className="hero-line-inner">Calvin</span>
@@ -69,35 +52,22 @@ export default function HomePage() {
           </span>
         </h1>
         <p className="hero-intro">
-          I turn rough ideas into websites people can use. I design the screen, write the code, and
-          care about how it feels.
+          I&apos;m a full-stack developer and designer in Indonesia. I turn rough ideas into
+          websites people can use.
         </p>
         <div className="hero-actions">
           <Link href="#work" className="detail-action primary">
-            See my work{" "}
-            <span aria-hidden="true">
-              <Icon name="arrow-down" />
-            </span>
+            See my work
           </Link>
           <Link href="#contact" className="detail-action">
-            Get in touch{" "}
-            <span aria-hidden="true">
-              <Icon name="arrow-down" />
-            </span>
+            Get in touch
           </Link>
-        </div>
-        <div className="availability">
-          <span className="availability-dot" aria-hidden="true" /> AVAILABLE FOR SELECTED WORK
         </div>
       </section>
 
       <SelectedWork />
 
       <section id="about" className="content-section" aria-labelledby="about-title">
-        <div className="section-label">
-          <span>02 / ABOUT</span>
-          <span>THE PERSON BEHIND THE SCREEN</span>
-        </div>
         <h2 id="about-title" className="section-title">
           Curious by design<span className="title-period">.</span>
         </h2>
@@ -106,23 +76,14 @@ export default function HomePage() {
           to the moment someone actually uses it. Clear interfaces, thoughtful details, and code
           that makes sense later matter to me.
         </p>
-        <div className="toolkit-block">
-          <p className="micro-label">TOOLS I REACH FOR</p>
-          <ul className="toolkit-list">
-            {toolkit.map((tool) => (
-              <li key={tool}>{tool}</li>
-            ))}
-          </ul>
-        </div>
+        <p className="about-copy">
+          Most of my work is in TypeScript, React, Next.js, Laravel, and Figma.
+        </p>
       </section>
 
       <section id="experience" className="content-section" aria-labelledby="experience-title">
-        <div className="section-label">
-          <span>03 / EXPERIENCE</span>
-          <span>PAST & PRESENT</span>
-        </div>
         <h2 id="experience-title" className="section-title">
-          Along the way<span className="title-period">.</span>
+          Where I&apos;ve worked<span className="title-period">.</span>
         </h2>
         <ExperienceList items={experiences} />
       </section>
@@ -135,13 +96,15 @@ export default function HomePage() {
         <span className="contact-star" aria-hidden="true">
           <Icon name="asterisk" />
         </span>
-        <p className="micro-label">04 / CONTACT</p>
         <h2 id="contact-title">
           Have an idea
           <br />
           worth building?
         </h2>
-        <p>Send me the rough version. We can figure out the rest together.</p>
+        <p>
+          I&apos;m available for selected work. Send me the rough version and we can figure out the
+          rest together.
+        </p>
         <a href={`mailto:${email}`} className="contact-link">
           Let&apos;s talk{" "}
           <span aria-hidden="true">
@@ -161,10 +124,7 @@ export default function HomePage() {
                 <span className="social-link-icon" aria-hidden="true">
                   <Icon name={item.icon} />
                 </span>
-                <span className="social-link-arrow" aria-hidden="true">
-                  <Icon name="arrow-up-right" />
-                </span>
-                <strong className="social-link-label">{item.label}</strong>
+                {item.label}
               </a>
             </li>
           ))}

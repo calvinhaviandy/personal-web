@@ -11,7 +11,7 @@ gsap.registerPlugin(useGSAP, ScrollToPlugin, ScrollTrigger);
 // Keep in sync with the pre-hide selector list in globals.css. The first two cards on the
 // projects page are visible on load, so they are left out: hiding them delays the first paint.
 const REVEAL_TARGETS =
-  ".section-label, .section-title, .section-intro, .project-list .work-card, .archive-list .work-card:nth-child(n + 3), .archive-link, .about-copy, .toolkit-block, .experience-item, .contact-section > *";
+  ".section-label, .section-title, .section-intro, .project-list .work-card, .archive-list .work-card:nth-child(n + 3), .archive-link, .about-copy, .experience-item, .contact-section > *";
 
 type Paint = { target: HTMLElement; rest: gsap.TweenVars; active: gsap.TweenVars };
 type Interaction = {
@@ -134,37 +134,6 @@ export default function MotionController() {
             if (hovered || focused) update();
           };
 
-          select(".social-link").forEach((link) =>
-            bind(link, {
-              paints: [
-                {
-                  target: link,
-                  rest: {
-                    backgroundColor: "#000",
-                    color: "#fff",
-                    borderColor: "rgba(255,255,255,.26)",
-                  },
-                  active: { backgroundColor: "#fff", color: "#000", borderColor: "#fff" },
-                },
-              ],
-              arrow: link.querySelector<HTMLElement>(".social-link-arrow"),
-              arrowDistance: 2,
-              press: true,
-            }),
-          );
-
-          select(".work-card").forEach((card) =>
-            bind(card, {
-              focusWithin: true,
-              paints: [
-                {
-                  target: card,
-                  rest: { borderColor: "rgba(255,255,255,.26)" },
-                  active: { borderColor: "rgba(255,255,255,.7)" },
-                },
-              ],
-            }),
-          );
           select(".work-card-main").forEach((card) =>
             bind(card, {
               press: true,
@@ -174,17 +143,11 @@ export default function MotionController() {
             }),
           );
 
-          select(
-            ".work-card-external, .archive-link, .contact-link, .detail-action, .next-project",
-          ).forEach((link) => {
-            const primary = link.matches(".archive-link, .contact-link, .detail-action.primary");
+          select(".contact-link, .detail-action, .next-project").forEach((link) => {
+            const primary = link.matches(".contact-link, .detail-action.primary");
             const rest = {
               backgroundColor: primary ? "#fff" : "#000",
-              color: primary
-                ? "#000"
-                : link.matches(".work-card-external")
-                  ? "rgba(255,255,255,.66)"
-                  : "#fff",
+              color: primary ? "#000" : "#fff",
             };
             const active = {
               backgroundColor: primary ? "#000" : "#fff",
@@ -205,20 +168,21 @@ export default function MotionController() {
               paints: [{ target: link, rest: { opacity: 1 }, active: { opacity: 0.62 } }],
             }),
           );
-          select(".site-footer-inner a, .back-link").forEach((link) =>
-            bind(link, {
-              paints: [
-                {
-                  target: link,
-                  rest: {
-                    color: link.matches(".back-link")
-                      ? "rgba(255,255,255,.66)"
-                      : "rgba(255,255,255,.48)",
+          select(".site-footer-inner a, .back-link, .work-card-external, .social-link").forEach(
+            (link) =>
+              bind(link, {
+                paints: [
+                  {
+                    target: link,
+                    rest: {
+                      color: link.matches(".back-link, .work-card-external, .social-link")
+                        ? "rgba(255,255,255,.66)"
+                        : "rgba(255,255,255,.48)",
+                    },
+                    active: { color: "#fff" },
                   },
-                  active: { color: "#fff" },
-                },
-              ],
-            }),
+                ],
+              }),
           );
 
           select<HTMLDetailsElement>(".experience-item").forEach((details) => {
@@ -337,48 +301,6 @@ export default function MotionController() {
                   }),
               });
             }
-          }
-
-          const portrait = document.querySelector<HTMLElement>(".portrait-orbit");
-          if (portrait && !reduce) {
-            const loops: gsap.core.Timeline[] = [];
-            portrait.querySelectorAll<HTMLElement>(".orbit-rotor").forEach((rotor, index) => {
-              const marker = rotor.querySelector<HTMLElement>(".orbit-marker");
-              if (!marker) return;
-              const duration = index === 0 ? 26 : 34;
-              const direction = index === 0 ? 1 : -1;
-              const loop = gsap
-                .timeline({ repeat: -1, defaults: { duration, ease: "none" } })
-                .fromTo(rotor, { rotation: 0 }, { rotation: 360 * direction }, 0)
-                .fromTo(marker, { rotation: 0 }, { rotation: -360 * direction }, 0);
-              loop.progress((index === 0 ? 6 : 14) / duration);
-              loops.push(loop);
-            });
-            let hovering = canHover && portrait.matches(":hover");
-            let visible = true;
-            const sync = () =>
-              loops.forEach((loop) => loop.paused(document.hidden || hovering || !visible));
-            const planes = portrait.querySelectorAll<HTMLElement>(".orbit-plane");
-            if (canHover) {
-              listen(portrait, "pointerenter", () => {
-                hovering = true;
-                sync();
-                tween(planes, { borderColor: "rgba(255,255,255,.55)" });
-              });
-              listen(portrait, "pointerleave", () => {
-                hovering = false;
-                sync();
-                tween(planes, { borderColor: "rgba(255,255,255,.26)" });
-              });
-            }
-            listen(document, "visibilitychange", sync);
-            const observer = new IntersectionObserver(([entry]) => {
-              visible = entry.isIntersecting;
-              sync();
-            });
-            observer.observe(portrait);
-            cleanups.push(() => observer.disconnect());
-            sync();
           }
 
           let scrollTween: gsap.core.Tween | undefined;
