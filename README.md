@@ -1,8 +1,8 @@
-# calvinhaviandy.vercel.app
+# calvinhaviandy.xyz
 
 My personal site. One page about me and what I've built, plus a page for each project.
 
-Live at [calvinhaviandy.vercel.app](https://calvinhaviandy.vercel.app).
+Live at [calvinhaviandy.xyz](https://calvinhaviandy.xyz).
 
 ## Stack
 
