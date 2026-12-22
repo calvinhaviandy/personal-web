@@ -3,7 +3,6 @@
 import { useRef, type CSSProperties } from "react";
 import Link from "next/link";
 import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import Icon from "./Icon";
 import { grounds } from "./PlanetGround";
@@ -11,7 +10,7 @@ import { plain, surfaces } from "./ProjectPlanet";
 import ProjectVisual from "./ProjectVisual";
 import type { Project } from "@/app/data/projects";
 
-gsap.registerPlugin(useGSAP, ScrollTrigger);
+gsap.registerPlugin(useGSAP);
 
 // Must match the media query around the journey block in globals.css. Everyone else gets a list.
 const FLIGHT =
@@ -137,7 +136,6 @@ export default function ProjectJourney({ projects }: { projects: Project[] }) {
         let takingOff = false;
 
         const measure = () => {
-          size.top = root.getBoundingClientRect().top + window.scrollY;
           size.leg = (root.offsetHeight - stage.offsetHeight) / total;
           size.width = stage.clientWidth;
           size.full = stage.clientHeight;
@@ -256,25 +254,52 @@ export default function ProjectJourney({ projects }: { projects: Project[] }) {
           });
         };
 
-        // A short catch-up smooths out the steps of a mouse wheel.
+        // A short catch-up smooths out the steps of a mouse wheel. Fingers don't need it.
+        const touch = window.matchMedia("(pointer: coarse)").matches;
         const follow = gsap.quickTo(state, "leg", {
           duration: 0.5,
           ease: "power3.out",
           onUpdate: render,
         });
-        const legAt = (scroll: number) => Math.min((scroll - size.top) / size.leg, total);
-        ScrollTrigger.create({
-          trigger: root,
-          start: 0,
-          end: "bottom bottom",
-          onUpdate: (self) => follow(legAt(self.scroll())),
-          onRefresh: (self) => {
-            measure();
-            state.leg = legAt(self.scroll());
-            follow(state.leg, state.leg);
-            render();
-          },
-        });
+        const fly = (jump = false) => {
+          const { top } = root.getBoundingClientRect();
+          size.top = top + window.scrollY;
+          const leg = Math.min(-top / size.leg, total);
+          // Once the stage itself scrolls away, there is no time left to catch up.
+          const stageGone = -top - total * size.leg > size.full * 0.15;
+          if (!jump && !touch && !stageGone) {
+            follow(leg);
+            return;
+          }
+          follow(leg, leg);
+          state.leg = leg;
+          render();
+        };
+
+        // Some phone browsers, such as Chrome on iOS, change every viewport unit when their
+        // toolbars come and go. Keeping the first height stops the trip from changing length
+        // under your finger.
+        const page = document.documentElement;
+        let heldWidth = 0;
+        const holdHeight = () => {
+          if (!touch || page.clientWidth === heldWidth) return;
+          heldWidth = page.clientWidth;
+          page.style.removeProperty("--held-height");
+          page.style.setProperty("--held-height", `${stops[0].element.clientHeight}px`);
+        };
+        const refit = () => {
+          measure();
+          fly(true);
+        };
+        const onScroll = () => fly();
+        const observer = new ResizeObserver(refit);
+
+        holdHeight();
+        refit();
+        [root, stage, ...stops.map(({ copy }) => copy)].forEach((part) => observer.observe(part));
+        window.addEventListener("resize", holdHeight);
+        window.addEventListener("scroll", onScroll, { passive: true });
+
         // The planets still circle the avatar while they leave it.
         const keepCircling = () => {
           if (takingOff) render();
@@ -291,6 +316,10 @@ export default function ProjectJourney({ projects }: { projects: Project[] }) {
 
         return () => {
           root.removeEventListener("focusin", flyToFocus);
+          window.removeEventListener("scroll", onScroll);
+          window.removeEventListener("resize", holdHeight);
+          observer.disconnect();
+          page.style.removeProperty("--held-height");
           gsap.ticker.remove(keepCircling);
           if (orbit) delete orbit.dataset.away;
           [intro, ...stops.flatMap(({ copy, visual, art }) => [copy, visual, art])].forEach(
