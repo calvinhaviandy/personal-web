@@ -9,6 +9,8 @@ type ProjectVisualProps = {
   cover?: string;
   eager?: boolean;
   wide?: boolean;
+  /** Fill the whole picture with the screenshot, without a browser around it. */
+  board?: boolean;
 };
 
 // Local captures and project assets keep previews independent of live iframes.
@@ -58,6 +60,7 @@ export default function ProjectVisual({
   cover,
   eager = false,
   wide = false,
+  board = false,
 }: ProjectVisualProps) {
   const loadingProps = eager ? ({ loading: "eager", fetchPriority: "high" } as const) : {};
   const capture = captures[slug];
@@ -70,7 +73,7 @@ export default function ProjectVisual({
 
   return (
     <div
-      className={`${styles.visual} ${styles[slug.replaceAll("-", "")] ?? ""}`}
+      className={`${styles.visual} ${styles[slug.replaceAll("-", "")] ?? ""} ${board ? styles.board : ""}`}
       role="img"
       aria-label={`${title}, ${label.toLowerCase()}`}
     >

@@ -18,12 +18,18 @@ const FLIGHT =
   "(prefers-reduced-motion: no-preference) and (scripting: enabled) and (min-height: 500px)";
 
 // The trip is measured in legs, one per planet; `--leg` in globals.css sets the length of one.
-const INTRO = 0.3; // Heading alone, before the first planet starts to grow.
-const APPROACH = 0.6; // From a dot in the sky to solid ground.
-const DEPARTURE = 0.95; // When the ground starts to fall away again.
-const LEAVE = 0.35;
-const LANDED = INTRO + 0.76; // The middle of the stay on the first planet.
+const INTRO = 0.2; // Heading alone, before the first planet starts to grow.
+const APPROACH = 0.45; // From a dot in the sky to solid ground.
+const DEPARTURE = 1; // When the ground starts to fall away again.
+const LEAVE = 0.3;
+const MIDDLE = (APPROACH + DEPARTURE) / 2;
+const LANDED = INTRO + MIDDLE; // The middle of the stay on the first planet.
+const WALK = 8; // Degrees the ground turns under you in one leg.
 const tripLength = (stops: number) => INTRO + stops - 1 + DEPARTURE + LEAVE;
+
+// How many screens the drawing reaches above the stage, to meet the planets in their orbit. Must
+// match .stop-planet in globals.css.
+const SKY_ABOVE = 1.5;
 
 // Where each planet waits in the sky, as shares of the width and height.
 const waiting = {
@@ -45,12 +51,14 @@ const clamp = gsap.utils.clamp(0, 1);
 const mix = gsap.utils.interpolate as (from: number, to: number, amount: number) => number;
 const easeInOut = gsap.parseEase("sine.inOut");
 const easeOut = gsap.parseEase("power3.out");
+const turnBetween = gsap.utils.wrap(-180, 180) as (degrees: number) => number;
 
 function World({ slug }: { slug: string }) {
   const { base, surface, ring } = surfaces[slug] ?? plain;
-  const { skyline, ground } = grounds[slug] ?? { skyline: null, ground: null };
+  const land = grounds[slug];
   const clip = `world-${slug}`;
 
+  // `data-spin` is how fast a layer passes by, and `data-life` hides it while the planet is far.
   return (
     <svg className="stop-planet" aria-hidden="true" focusable="false">
       <g data-planet>
@@ -58,16 +66,27 @@ function World({ slug }: { slug: string }) {
           <circle cx="50" cy="50" r="50" />
         </clipPath>
         {ring && <path data-ring="back" fill="none" stroke={ring} />}
-        <g data-spin data-life>
-          {skyline}
+        <g data-spin="0.5" data-life>
+          {land?.ridge}
+        </g>
+        <g data-spin="1" data-life>
+          {land?.skyline}
         </g>
         <g clipPath={`url(#${clip})`}>
           <circle cx="50" cy="50" r="50" fill={base} />
-          <g data-spin>
+          <g data-spin="1">
             {surface}
-            <g data-life>{ground}</g>
+            <g data-life>
+              <circle cx="50" cy="50" r="46.6" fill="rgba(0, 0, 0, 0.09)" />
+              <circle cx="50" cy="50" r="43" fill="rgba(0, 0, 0, 0.12)" />
+              {land?.ground}
+            </g>
+          </g>
+          <g data-spin="1.7" data-life>
+            {land?.front}
           </g>
           <path
+            data-shade
             fill="rgba(0, 0, 0, 0.36)"
             fillRule="evenodd"
             d="M-60-60H160V160H-60ZM-22 50a56 56 0 0 0 112 0 56 56 0 0 0-112 0Z"
@@ -79,7 +98,7 @@ function World({ slug }: { slug: string }) {
   );
 }
 
-// Scrolling flies from one featured project to the next. Each planet grows out of the sky until
+// The planets leave their orbit around the avatar, and scrolling flies from one to the next. Each planet grows out of the sky until
 // its surface is the ground, and the project's screenshot rises from behind the horizon.
 export default function ProjectJourney({ projects }: { projects: Project[] }) {
   const rootRef = useRef<HTMLElement>(null);
@@ -94,22 +113,32 @@ export default function ProjectJourney({ projects }: { projects: Project[] }) {
       const media = gsap.matchMedia();
       media.add(FLIGHT, () => {
         const total = tripLength(projects.length);
-        const stops = gsap.utils.toArray<HTMLElement>(".stop", root).map((element) => ({
+        const orbit = document.querySelector<HTMLElement>(".orbit-system");
+        const stops = gsap.utils.toArray<HTMLElement>(".stop", root).map((element, index) => ({
           element,
+          home: orbit?.querySelector(`[href="/project/${projects[index].slug}"] .planet-art`),
           copy: element.querySelector<HTMLElement>(".stop-copy")!,
           visual: element.querySelector<HTMLElement>(".stop-visual")!,
           art: element.querySelector<SVGElement>(".stop-planet")!,
           planet: element.querySelector<SVGGElement>("[data-planet]")!,
-          spins: element.querySelectorAll<SVGGElement>("[data-spin]"),
+          shade: element.querySelector<SVGPathElement>("[data-shade]")!,
+          spins: Array.from(element.querySelectorAll<SVGGElement>("[data-spin]"), (layer) => ({
+            layer,
+            speed: Number(layer.dataset.spin),
+          })),
           life: element.querySelectorAll<SVGGElement>("[data-life]"),
           back: element.querySelector<SVGPathElement>("[data-ring=back]"),
           front: element.querySelector<SVGPathElement>("[data-ring=front]"),
           visualTop: 0,
         }));
+        // Legs flown. Below zero the hero is still on screen and the planets are on their way over.
         const state = { leg: 0 };
-        const size = { width: 0, height: 0, full: 0, horizon: 0, sky: 0 };
+        const size = { width: 0, height: 0, full: 0, horizon: 0, sky: 0, top: 0, leg: 1 };
+        let takingOff = false;
 
         const measure = () => {
+          size.top = root.getBoundingClientRect().top + window.scrollY;
+          size.leg = (root.offsetHeight - stage.offsetHeight) / total;
           size.width = stage.clientWidth;
           size.full = stage.clientHeight;
           size.height = stops[0].element.clientHeight;
@@ -128,6 +157,23 @@ export default function ProjectJourney({ projects }: { projects: Project[] }) {
           const distant = Math.max(width, height) * 0.021;
           const spots = wide ? waiting.wide : waiting.narrow;
 
+          // 0 while the planets circle the avatar, 1 once each has reached its place in the sky.
+          const scrolled = size.top ? clamp(1 + (state.leg * size.leg) / size.top) : 1;
+          const launch = orbit ? clamp((scrolled - 0.08) / 0.84) : 1;
+          takingOff = launch > 0 && launch < 1;
+          const eye = takingOff ? easeInOut(launch) : launch;
+          const stageTop = takingOff ? stage.getBoundingClientRect().top : 0;
+          const sun = takingOff ? orbit!.getBoundingClientRect() : null;
+          const homes = stops.map(({ home }) =>
+            sun && home ? home.getBoundingClientRect() : null,
+          );
+          // The orbit keeps its own planets until these have fully appeared on top of them.
+          const appeared = clamp(launch / 0.05);
+          if (orbit) {
+            if (launch > 0) orbit.dataset.away = appeared < 1 ? "leaving" : "gone";
+            else delete orbit.dataset.away;
+          }
+
           const gone = clamp(state.leg / (INTRO + 0.1));
           intro.style.opacity = String(1 - gone);
           intro.style.transform = `translateY(${-60 * gone}px)`;
@@ -140,24 +186,46 @@ export default function ProjectJourney({ projects }: { projects: Project[] }) {
             const eased = easeInOut(arrival);
 
             // Growing by a steady factor is what flying toward something looks like.
-            const waitingSize = distant * 0.78 ** Math.max(start - state.leg, 0);
-            const radius = waitingSize * (landed / waitingSize) ** eased;
+            const waitingSize = distant * 0.78 ** (start - gsap.utils.clamp(0, start, state.leg));
+            let radius = waitingSize * (landed / waitingSize) ** eased;
             const closeness = (radius - waitingSize) / (landed - waitingSize);
             const [spotX, spotY] = spots[index % spots.length];
             const fall = leaving ** 2 * full;
-            const x = mix(spotX * width, width / 2, closeness);
+            let x = mix(spotX * width, width / 2, closeness);
             // The first planet waits next to the heading, the others above whatever is on screen.
             const waitingY = index ? Math.min(spotY * height, sky - distant * 1.3) : spotY * height;
-            const y = mix(waitingY, horizon + landed, closeness) + fall;
+            let y = mix(waitingY, horizon + landed, closeness) + fall;
+            let shade = 0;
+
+            const home = homes[index];
+            if (home && sun) {
+              const homeX = home.left + home.width / 2;
+              const homeY = home.top + home.height / 2;
+              x = mix(homeX, x, eye);
+              y = mix(homeY, y, eye) - stageTop;
+              radius = mix(home.width / 2, radius, eye);
+              // In orbit the shadow falls away from the avatar.
+              const away = Math.atan2(
+                homeY - (sun.top + sun.height / 2),
+                homeX - (sun.left + sun.width / 2),
+              );
+              shade = turnBetween((away * 180) / Math.PI) * (1 - eye);
+            }
             const unit = radius / 50;
 
-            stop.art.style.display = here ? "" : "none";
+            stop.art.style.display = here && launch > 0 ? "" : "none";
+            stop.art.style.opacity = String(appeared);
+            stop.shade.setAttribute("transform", `rotate(${shade} 50 50)`);
             stop.planet.setAttribute(
               "transform",
-              `translate(${x} ${y}) scale(${unit}) translate(-50 -50)`,
+              `translate(${x} ${y + full * SKY_ABOVE}) scale(${unit}) translate(-50 -50)`,
             );
-            const spin = `rotate(${(1 - eased) * -80} 50 50)`;
-            stop.spins.forEach((group) => group.setAttribute("transform", spin));
+            const walked = state.leg - start - MIDDLE;
+            stop.planet.style.setProperty("--walk", (walked * WALK).toFixed(3));
+            stop.spins.forEach(({ layer, speed }) => {
+              const turn = (1 - eased) * -80 + walked * WALK * speed;
+              layer.setAttribute("transform", `rotate(${turn} 50 50)`);
+            });
 
             // From far away, what grows on the planet would only be specks of dust.
             const life = String(clamp((radius - 70) / 130));
@@ -174,6 +242,7 @@ export default function ProjectJourney({ projects }: { projects: Project[] }) {
               [stop.back, stop.front].forEach((half) => {
                 half.setAttribute("transform", tilt);
                 half.setAttribute("stroke-width", line);
+                half.setAttribute("opacity", String(1 - clamp(leaving / 0.5)));
               });
             }
 
@@ -193,32 +262,39 @@ export default function ProjectJourney({ projects }: { projects: Project[] }) {
           ease: "power3.out",
           onUpdate: render,
         });
-        const trigger = ScrollTrigger.create({
+        const legAt = (scroll: number) => Math.min((scroll - size.top) / size.leg, total);
+        ScrollTrigger.create({
           trigger: root,
-          start: "top top",
+          start: 0,
           end: "bottom bottom",
-          onUpdate: (self) => follow(self.progress * total),
+          onUpdate: (self) => follow(legAt(self.scroll())),
           onRefresh: (self) => {
             measure();
-            follow(self.progress * total, self.progress * total);
-            state.leg = self.progress * total;
+            state.leg = legAt(self.scroll());
+            follow(state.leg, state.leg);
             render();
           },
         });
+        // The planets still circle the avatar while they leave it.
+        const keepCircling = () => {
+          if (takingOff) render();
+        };
+        gsap.ticker.add(keepCircling);
 
         // Links on other planets can still be reached with Tab, so fly to the one in focus.
         const flyToFocus = (event: FocusEvent) => {
           const index = stops.findIndex(({ element }) => element.contains(event.target as Node));
           if (index < 0 || !(event.target as Element).matches(":focus-visible")) return;
-          const leg = (trigger.end - trigger.start) / total;
-          window.scrollTo({ top: trigger.start + (LANDED + index) * leg });
+          window.scrollTo({ top: size.top + (LANDED + index) * size.leg });
         };
         root.addEventListener("focusin", flyToFocus);
 
         return () => {
           root.removeEventListener("focusin", flyToFocus);
-          [intro, ...stops.flatMap(({ copy, visual }) => [copy, visual])].forEach((element) =>
-            element.removeAttribute("style"),
+          gsap.ticker.remove(keepCircling);
+          if (orbit) delete orbit.dataset.away;
+          [intro, ...stops.flatMap(({ copy, visual, art }) => [copy, visual, art])].forEach(
+            (element) => element.removeAttribute("style"),
           );
         };
       });
@@ -256,7 +332,12 @@ export default function ProjectJourney({ projects }: { projects: Project[] }) {
             // Earlier planets are nearer, so they cover the ones still ahead.
             <article
               className="stop"
-              style={{ zIndex: projects.length - index }}
+              style={
+                {
+                  zIndex: projects.length - index,
+                  "--frame": grounds[project.slug]?.frame,
+                } as CSSProperties
+              }
               key={project.slug}
             >
               <div className="stop-frame">
@@ -287,7 +368,7 @@ export default function ProjectJourney({ projects }: { projects: Project[] }) {
                       slug={project.slug}
                       title={project.title}
                       cover={project.cover}
-                      wide
+                      board
                     />
                   </div>
                 </div>

@@ -381,6 +381,7 @@ html:not([data-gsap-ui]) .header-links a:focus-visible {
   text-align: center;
   white-space: nowrap;
   transform: translateX(-50%);
+  transition: opacity 0.2s;
 }
 .planet-label strong {
   font-weight: 500;
@@ -689,7 +690,7 @@ html:not([data-gsap-ui]) .work-card-external:focus-visible {
 }
 .stop-copy h3 {
   margin: 0;
-  font-size: clamp(36px, 5vw, 60px);
+  font-size: clamp(40px, 5.6vw, 80px);
   font-weight: 400;
   letter-spacing: -0.035em;
   line-height: 1.05;
@@ -708,12 +709,47 @@ html:not([data-gsap-ui]) .work-card-external:focus-visible {
   align-items: center;
   gap: 12px 22px;
 }
+.stop-board {
+  padding: 8px;
+  border-radius: 14px;
+  background: var(--frame, #8b8b8b);
+}
+.stop-board > * {
+  border-radius: 7px;
+}
 .stop-links .work-card-external {
   margin: 0;
   align-self: center;
 }
 .journey-end {
   padding-block: 8px 40px;
+}
+.next-planets {
+  display: grid;
+  max-width: 640px;
+  margin: 40px 0 0;
+  padding: 0;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  list-style: none;
+}
+.next-planets a {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  font-size: 15px;
+  line-height: 1.35;
+  text-align: center;
+}
+.next-planets .planet-art {
+  width: min(64px, 72%);
+  margin-inline: auto;
+  transition: scale 0.25s cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+@media (hover: hover) {
+  .next-planets a:hover .planet-art {
+    scale: 1.1;
+  }
 }
 @media (min-width: 840px) {
   .journey,
@@ -724,7 +760,7 @@ html:not([data-gsap-ui]) .work-card-external:focus-visible {
     margin-top: 72px;
   }
   .stop-frame {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.72fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
     align-items: center;
     gap: 36px;
   }
@@ -733,8 +769,8 @@ html:not([data-gsap-ui]) .work-card-external:focus-visible {
 /* Must match FLIGHT in ProjectJourney.tsx. */
 @media (prefers-reduced-motion: no-preference) and (scripting: enabled) and (min-height: 500px) {
   .journey {
-    --leg: 140svh;
-    --horizon: 78svh;
+    --leg: 110svh;
+    --horizon: 80svh;
     position: relative;
     z-index: 1;
     width: 100%;
@@ -754,7 +790,17 @@ html:not([data-gsap-ui]) .work-card-external:focus-visible {
     top: 0;
     /* The tallest the window gets, so no gap opens when a phone hides its toolbar. */
     height: 100lvh;
-    overflow: clip;
+    clip-path: inset(-150lvh 0 0);
+  }
+  /* The planets on stage have taken over from the ones around the avatar. */
+  .orbit-system[data-away] .planet-link {
+    pointer-events: none;
+  }
+  .orbit-system[data-away] .planet-label {
+    opacity: 0;
+  }
+  .orbit-system[data-away="gone"] .planet-art {
+    visibility: hidden;
   }
   .journey-intro {
     position: absolute;
@@ -776,7 +822,7 @@ html:not([data-gsap-ui]) .work-card-external:focus-visible {
   .stop-frame {
     display: flex;
     height: var(--horizon);
-    padding: 13svh 20px 26px;
+    padding: 13svh 20px 32px;
     flex-direction: column;
     justify-content: flex-end;
     gap: 26px;
@@ -809,7 +855,7 @@ html:not([data-gsap-ui]) .work-card-external:focus-visible {
     left: 12%;
     width: 8px;
     height: 60svh;
-    background: #3a3a3a;
+    background: var(--frame, #8b8b8b);
     content: "";
   }
   .stop-board::after {
@@ -819,12 +865,13 @@ html:not([data-gsap-ui]) .work-card-external:focus-visible {
   .stop-planet {
     position: absolute;
     z-index: 1;
-    top: 0;
+    /* Must match SKY_ABOVE in ProjectJourney.tsx. */
+    top: -150lvh;
     left: 0;
     display: block;
     width: 100%;
     max-width: none;
-    height: 100lvh;
+    height: 250lvh;
   }
   /* Not placed yet. */
   .stop-planet > :not([transform]) {
@@ -833,7 +880,7 @@ html:not([data-gsap-ui]) .work-card-external:focus-visible {
 }
 @media (min-width: 840px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) and (min-height: 500px) {
   .journey {
-    --horizon: 68svh;
+    --horizon: 72svh;
     width: 100%;
   }
   .journey-intro {
@@ -842,17 +889,17 @@ html:not([data-gsap-ui]) .work-card-external:focus-visible {
   .stop-frame {
     width: min(100% - 80px, 1120px);
     margin-inline: auto;
-    padding: 72px 0 34px;
+    padding: 72px 0 min(7svh, 62px);
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
     gap: 40px;
   }
   .stop-copy {
-    flex: 0 1 370px;
+    flex: 0 1 38%;
   }
   .stop-visual {
-    width: min(60%, 690px, (var(--horizon) - 130px) * 1.6);
+    width: min(57%, 660px, (var(--horizon) - 158px) * 1.6);
     flex: none;
     align-self: flex-end;
     container-type: normal;

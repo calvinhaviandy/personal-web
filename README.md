@@ -59,7 +59,7 @@ There is also a `Dockerfile` and `docker-compose.yml` if you'd rather run it in 
 | 404 page                            | `app/not-found.tsx`                   |
 | Search engine files                 | `app/robots.ts`, `app/sitemap.ts`     |
 
-To add a project, add an entry to `project.json` and put its images in `public/image/project/`. The order in that file is the order on the site. A project without an image gets a plain text cover, and `story` and `gallery` are optional extras for its page. Featured projects orbit the avatar on the home page; one without a drawing in `ProjectPlanet.tsx` gets a plain gray planet there, and no planet on its card or page. Scrolling the home page also lands on each featured project in turn. Its ground stays bare until you add something to `PlanetGround.tsx`.
+To add a project, add an entry to `project.json` and put its images in `public/image/project/`. The order in that file is the order on the site. A project without an image gets a plain text cover, and `story` and `gallery` are optional extras for its page. Featured projects orbit the avatar on the home page; one without a drawing in `ProjectPlanet.tsx` gets a plain gray planet there, and no planet on its card or page. Scrolling the home page flies those planets out of their orbit and lands on each one in turn. The ground stays bare until you add something to `PlanetGround.tsx`. The other projects wait as planets at the end of the flight.
 
 ## Notes
 
