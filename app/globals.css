@@ -29,10 +29,18 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+@property --sky-dim {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0.4;
+}
+
 body > .space-backdrop {
   position: fixed;
   z-index: 0;
   inset: 0;
+  /* The tallest the window gets, so the sky holds still when a phone hides its toolbar. */
+  height: 100lvh;
   overflow: hidden;
   pointer-events: none;
   background: var(--black);
@@ -40,58 +48,24 @@ body > .space-backdrop {
   mask-image: linear-gradient(
     90deg,
     #000 calc(50% - 680px),
-    rgb(0 0 0 / 0.4) calc(50% - 540px),
-    rgb(0 0 0 / 0.4) calc(50% + 540px),
+    rgb(0 0 0 / var(--sky-dim)) calc(50% - 540px),
+    rgb(0 0 0 / var(--sky-dim)) calc(50% + 540px),
     #000 calc(50% + 680px)
   );
+  transition: --sky-dim 0.6s ease-out;
 }
 
-.star-layer {
+.sky-canvas {
   position: absolute;
-  /* Extra height below leaves room for the upward scroll parallax. */
-  inset: -8% -8% -42%;
-  background-repeat: repeat;
-  will-change: transform;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100lvh;
+  opacity: 0;
+  transition: opacity 0.9s ease-out;
 }
-
-.star-layer-far {
-  opacity: 0.8;
-  background-size: 780px 660px;
-  background-image:
-    radial-gradient(circle at 4% 8%, #fff 0 0.7px, transparent 1.4px),
-    radial-gradient(circle at 19% 17%, #fff 0 0.8px, transparent 1.5px),
-    radial-gradient(circle at 33% 6%, #fff 0 0.6px, transparent 1.4px),
-    radial-gradient(circle at 46% 27%, #fff 0 0.8px, transparent 1.5px),
-    radial-gradient(circle at 61% 14%, #fff 0 0.7px, transparent 1.5px),
-    radial-gradient(circle at 79% 9%, #fff 0 0.9px, transparent 1.6px),
-    radial-gradient(circle at 91% 30%, #fff 0 0.7px, transparent 1.5px),
-    radial-gradient(circle at 10% 43%, #fff 0 0.7px, transparent 1.5px),
-    radial-gradient(circle at 26% 55%, #fff 0 0.8px, transparent 1.5px),
-    radial-gradient(circle at 41% 48%, #fff 0 0.6px, transparent 1.4px),
-    radial-gradient(circle at 57% 63%, #fff 0 0.7px, transparent 1.5px),
-    radial-gradient(circle at 73% 46%, #fff 0 0.8px, transparent 1.5px),
-    radial-gradient(circle at 86% 58%, #fff 0 0.7px, transparent 1.5px),
-    radial-gradient(circle at 6% 77%, #fff 0 0.8px, transparent 1.5px),
-    radial-gradient(circle at 21% 89%, #fff 0 0.6px, transparent 1.4px),
-    radial-gradient(circle at 39% 75%, #fff 0 0.7px, transparent 1.5px),
-    radial-gradient(circle at 54% 93%, #fff 0 0.8px, transparent 1.5px),
-    radial-gradient(circle at 69% 79%, #fff 0 0.6px, transparent 1.4px),
-    radial-gradient(circle at 83% 91%, #fff 0 0.7px, transparent 1.5px),
-    radial-gradient(circle at 97% 73%, #fff 0 0.8px, transparent 1.5px);
-}
-
-.star-layer-near {
-  opacity: 0.55;
-  background-size: 1150px 810px;
-  background-image:
-    radial-gradient(circle at 7% 32%, #fff 0 1.1px, transparent 2px),
-    radial-gradient(circle at 16% 82%, #fff 0 1.1px, transparent 2px),
-    radial-gradient(circle at 30% 12%, #fff 0 1px, transparent 2px),
-    radial-gradient(circle at 43% 67%, #fff 0 1.1px, transparent 2px),
-    radial-gradient(circle at 57% 37%, #fff 0 1px, transparent 2px),
-    radial-gradient(circle at 72% 84%, #fff 0 1.1px, transparent 2px),
-    radial-gradient(circle at 84% 19%, #fff 0 1px, transparent 2px),
-    radial-gradient(circle at 95% 54%, #fff 0 1.1px, transparent 2px);
+.sky-canvas[data-ready] {
+  opacity: 1;
 }
 
 .shooting-star {
@@ -877,6 +851,30 @@ html:not([data-gsap-ui]) .contact-link:focus-visible {
 .site-footer-inner p {
   margin: 0;
 }
+.sky-note {
+  line-height: 1.58;
+}
+.sky-note button {
+  /* A taller target without pushing the lines of text apart. */
+  margin: -12px 0;
+  padding: 12px 0;
+  border: 0;
+  background: none;
+  color: var(--white);
+  text-decoration: underline;
+  text-decoration-color: var(--faint);
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.sky-note button:hover {
+  text-decoration-color: var(--white);
+}
+/* The sky is drawn by a script, so there is nothing to see without one. */
+@media (scripting: none) {
+  .sky-note {
+    display: none;
+  }
+}
 .site-footer-inner a {
   display: inline-flex;
   min-height: 44px;
@@ -886,6 +884,91 @@ html:not([data-gsap-ui]) .contact-link:focus-visible {
 html:not([data-gsap-ui]) .site-footer-inner a:hover,
 html:not([data-gsap-ui]) .site-footer-inner a:focus-visible {
   color: var(--white);
+}
+
+/*
+ * Looking at the sky: the page steps aside, the stars behind it come up to full brightness,
+ * and the dialog draws the constellations over them.
+ */
+.site-header,
+main,
+.site-footer-inner > :not(.sky-view) {
+  transition: opacity 0.4s ease-out;
+}
+html:has(.sky-view[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+html:has(.sky-view[open]) .space-backdrop {
+  --sky-dim: 1;
+}
+html:has(.sky-view[open]) :is(.site-header, main, .site-footer-inner > :not(.sky-view)) {
+  opacity: 0;
+}
+html:has(.sky-view[open]) .site-footer {
+  border-color: transparent;
+  background: none;
+}
+.sky-view {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: none;
+  color: var(--white);
+  opacity: 0;
+  transition:
+    opacity 0.4s ease-out,
+    display 0.4s allow-discrete,
+    overlay 0.4s allow-discrete;
+}
+.sky-view[open] {
+  opacity: 1;
+}
+@starting-style {
+  .sky-view[open] {
+    opacity: 0;
+  }
+}
+.sky-view::backdrop {
+  background: none;
+}
+.sky-caption {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 72px 0 max(32px, env(safe-area-inset-bottom));
+  background: linear-gradient(transparent, var(--black) 72px);
+}
+.sky-caption-inner {
+  display: flex;
+  width: min(100% - 80px, 1120px);
+  margin: auto;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px 48px;
+}
+.sky-caption h2 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.sky-caption p {
+  max-width: 62ch;
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.58;
+  text-wrap: pretty;
+}
+.sky-caption .detail-action {
+  justify-content: center;
+  color: inherit;
+  cursor: pointer;
+  flex-shrink: 0;
 }
 
 /* Archive and details share the homepage's compact content width. */
@@ -1357,6 +1440,11 @@ html:not([data-gsap-ui]) .next-project:focus-visible small {
     flex-direction: column;
     align-items: flex-start;
   }
+  .sky-caption-inner {
+    width: min(100% - 40px, 1120px);
+    flex-direction: column;
+    align-items: stretch;
+  }
   .archive-content {
     padding-top: 40px;
   }
@@ -1408,5 +1496,13 @@ html:not([data-gsap-ui]) .next-project:focus-visible small {
 @media (prefers-reduced-motion: reduce) {
   .shooting-star {
     display: none;
+  }
+  body > .space-backdrop,
+  .sky-canvas,
+  .sky-view,
+  .site-header,
+  main,
+  .site-footer-inner > :not(.sky-view) {
+    transition: none;
   }
 }
