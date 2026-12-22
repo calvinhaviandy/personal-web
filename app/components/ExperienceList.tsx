@@ -18,7 +18,6 @@ export default function ExperienceList({ items }: { items: ExperienceItem[] }) {
           open={index === 0}
         >
           <summary>
-            <span className="experience-number">{String(index + 1).padStart(2, "0")}</span>
             <span className="experience-identity">
               <strong>{experience.position}</strong>
               <span>{experience.name}</span>

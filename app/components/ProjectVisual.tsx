@@ -8,6 +8,7 @@ type ProjectVisualProps = {
   title: string;
   cover?: string;
   eager?: boolean;
+  wide?: boolean;
 };
 
 // Local captures and project assets keep previews independent of live iframes.
@@ -51,7 +52,13 @@ function DesignScreen({
   );
 }
 
-export default function ProjectVisual({ slug, title, cover, eager = false }: ProjectVisualProps) {
+export default function ProjectVisual({
+  slug,
+  title,
+  cover,
+  eager = false,
+  wide = false,
+}: ProjectVisualProps) {
   const loadingProps = eager ? ({ loading: "eager", fetchPriority: "high" } as const) : {};
   const capture = captures[slug];
   const isCover = slug === "nutrimind" || slug === "kopi-malas";
@@ -89,7 +96,7 @@ export default function ProjectVisual({ slug, title, cover, eager = false }: Pro
                   alt=""
                   fill
                   {...loadingProps}
-                  sizes="(max-width: 620px) calc(100vw - 80px), 700px"
+                  sizes={`(max-width: 620px) calc(100vw - 80px), ${wide ? "740px" : "700px"}`}
                   className={styles.captureImage}
                 />
               </div>
@@ -222,9 +229,6 @@ export default function ProjectVisual({ slug, title, cover, eager = false }: Pro
             <p className={styles.coverHeadline}>{title}</p>
           )}
         </div>
-      </div>
-      <div className={styles.caption} aria-hidden="true">
-        {label}
       </div>
     </div>
   );
