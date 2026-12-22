@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-export const siteUrl = "https://calvinhaviandy.vercel.app";
+export const siteUrl = "https://calvinhaviandy.xyz";
 
 // Open Graph fields every page shares. A page that sets `openGraph` replaces the
 // layout's whole object, so pages spread these in instead of repeating them.
