@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 // Flat shapes in each project's own colors, drawn to match the avatar.
-const surfaces: Record<string, { base: string; surface: ReactNode; ring?: string }> = {
+export const surfaces: Record<string, { base: string; surface: ReactNode; ring?: string }> = {
   // Sound waves
   melodytix: {
     base: "#ee4b42",
@@ -102,7 +102,7 @@ const surfaces: Record<string, { base: string; surface: ReactNode; ring?: string
   },
 };
 
-const plain = { base: "#8b8b8b", surface: null, ring: undefined };
+export const plain = { base: "#8b8b8b", surface: null, ring: undefined };
 
 export const hasPlanet = (slug: string) => slug in surfaces;
 

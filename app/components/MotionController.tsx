@@ -11,7 +11,7 @@ gsap.registerPlugin(useGSAP, ScrollToPlugin, ScrollTrigger);
 // Keep in sync with the pre-hide selector list in globals.css. The first two cards on the
 // projects page are visible on load, so they are left out: hiding them delays the first paint.
 const REVEAL_TARGETS =
-  ".section-title, .section-intro, .project-list .work-card, .archive-list .work-card:nth-child(n + 3), .archive-link, .about-copy, .experience-item, .contact-section > *";
+  ".section-title, .section-intro, .archive-list .work-card:nth-child(n + 3), .archive-link, .about-copy, .experience-item, .contact-section > *";
 
 type Paint = { target: HTMLElement; rest: gsap.TweenVars; active: gsap.TweenVars };
 type Interaction = {
@@ -243,6 +243,8 @@ export default function MotionController() {
 
             // Project artwork settles from a slight zoom while its card scrolls into place.
             select("[data-scroll-zoom]").forEach((artwork) => {
+              // ProjectJourney moves its own pictures.
+              if (artwork.closest(".journey")) return;
               gsap.fromTo(
                 artwork,
                 { scale: 1.1 },
@@ -360,8 +362,10 @@ export default function MotionController() {
                 window.history.pushState(null, "", url.pathname + url.search + url.hash);
               // Scroll position is user state: kill on cleanup, but never revert it.
               context.ignore(() => {
+                const distance = Math.abs(target.getBoundingClientRect().top);
                 scrollTween = gsap.to(window, {
-                  duration: reduce ? 0 : 0.65,
+                  // Longer trips take longer, so the planets on the way don't just flash by.
+                  duration: reduce ? 0 : gsap.utils.clamp(0.65, 2, distance / 1500),
                   ease: "power2.inOut",
                   overwrite: "auto",
                   scrollTo: {
