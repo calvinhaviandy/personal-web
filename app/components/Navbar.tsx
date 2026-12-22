@@ -9,10 +9,12 @@ export default function Navbar() {
           <span className="brand-symbol" aria-hidden="true">
             <Icon name="asterisk" />
           </span>
-          <span>CALVIN / HAVIANDY</span>
+          <span className="brand-name">CALVIN / HAVIANDY</span>
         </Link>
         <div className="header-links">
           <Link href="/#work">Work</Link>
+          <Link href="/#about">About</Link>
+          <Link href="/#experience">Experience</Link>
           <Link href="/#contact">Contact</Link>
         </div>
       </nav>

@@ -6,14 +6,13 @@ import styles from "./ProjectVisual.module.css";
 type ProjectVisualProps = {
   slug: string;
   title: string;
-  category: string;
-  year: string;
   cover?: string;
+  eager?: boolean;
 };
 
 // Local captures and project assets keep previews independent of live iframes.
 const captures: Record<string, { image: string; address: string }> = {
-  vallerieon: { image: "thumbnails/vallerieon.jpg", address: "vallerieon.vercel.app" },
+  vallerieon: { image: "thumbnails/vallerieon-demo.jpg", address: "Vallerieon / demo content" },
   melodytix: { image: "thumbnails/melodytix.jpg", address: "melodytix.vercel.app" },
   splitthebill: {
     image: "splitthebill/splitthebill.png",
@@ -52,7 +51,8 @@ function DesignScreen({
   );
 }
 
-export default function ProjectVisual({ slug, title, category, year, cover }: ProjectVisualProps) {
+export default function ProjectVisual({ slug, title, cover, eager = false }: ProjectVisualProps) {
+  const loadingProps = eager ? ({ loading: "eager", fetchPriority: "high" } as const) : {};
   const capture = captures[slug];
   const isCover = slug === "nutrimind" || slug === "kopi-malas";
   const label = isCover
@@ -65,7 +65,7 @@ export default function ProjectVisual({ slug, title, category, year, cover }: Pr
     <div
       className={`${styles.visual} ${styles[slug.replaceAll("-", "")] ?? ""}`}
       role="img"
-      aria-label={`${title} — ${category}, ${year}; ${label.toLowerCase()}`}
+      aria-label={`${title}, ${label.toLowerCase()}`}
     >
       <div className={styles.artwork} aria-hidden="true">
         {/* MotionController settles this layer from a slight zoom as the card scrolls in. */}
@@ -88,6 +88,7 @@ export default function ProjectVisual({ slug, title, category, year, cover }: Pr
                   src={`/image/project/${capture.image}`}
                   alt=""
                   fill
+                  {...loadingProps}
                   sizes="(max-width: 620px) calc(100vw - 80px), 700px"
                   className={styles.captureImage}
                 />
@@ -113,6 +114,7 @@ export default function ProjectVisual({ slug, title, category, year, cover }: Pr
                   src="/image/project/thumbnails/hero-meal.png"
                   alt=""
                   fill
+                  {...loadingProps}
                   sizes="(max-width: 620px) 220px, 380px"
                 />
               </div>
@@ -123,6 +125,7 @@ export default function ProjectVisual({ slug, title, category, year, cover }: Pr
                 src="/image/project/thumbnails/hero-coffee.jpg"
                 alt=""
                 fill
+                {...loadingProps}
                 sizes="(max-width: 620px) 100vw, 760px"
                 className={styles.coffeePhoto}
               />
@@ -221,10 +224,7 @@ export default function ProjectVisual({ slug, title, category, year, cover }: Pr
         </div>
       </div>
       <div className={styles.caption} aria-hidden="true">
-        <span>{label}</span>
-        <span>
-          {category} / {year}
-        </span>
+        {label}
       </div>
     </div>
   );

@@ -50,8 +50,10 @@ There is also a `Dockerfile` and `docker-compose.yml` if you'd rather run it in 
 | Copy email button                   | `app/components/CopyEmail.tsx`        |
 | Link preview image (shared links)   | `public/image/og.png`                 |
 | Shared link preview settings        | `app/data/site.ts`                    |
+| 404 page                            | `app/not-found.tsx`                   |
+| Search engine files                 | `app/robots.ts`, `app/sitemap.ts`     |
 
-To add a project, add an entry to `project.json` and put its images in `public/image/project/`. A project without an image gets a plain text cover.
+To add a project, add an entry to `project.json` and put its images in `public/image/project/`. The order in that file is the order on the site. A project without an image gets a plain text cover, and `story` and `gallery` are optional extras for its page.
 
 ## Notes
 
@@ -59,4 +61,4 @@ To add a project, add an entry to `project.json` and put its images in `public/i
 - Text is set in Space Grotesk, loaded through `next/font` so it is served from the site itself. The lettering inside the project covers uses Outfit and Archia from `public/fonts/`.
 - Animations are turned off for anyone with reduced motion enabled in their system settings.
 - The hero intro runs in CSS so the name shows on first paint. GSAP handles the scroll and hover motion.
-- `public/` holds a few things the site doesn't show right now (certificates, education, some older images). I'm keeping them around for later.
+- `archive/` holds things the site doesn't show right now (certificates, education, some older images). I'm keeping them around for later. Everything in `public/` can be opened by anyone, so only put files there that the site uses, and remove location data from photos first.

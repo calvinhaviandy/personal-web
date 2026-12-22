@@ -7,10 +7,13 @@ export default function ProjectCard({
   project,
   index,
   headingLevel = "h3",
+  eager = false,
 }: {
   project: Project;
   index: number;
   headingLevel?: "h2" | "h3";
+  /** Load the preview right away. For cards visible before any scrolling. */
+  eager?: boolean;
 }) {
   const Heading = headingLevel;
   const externalUrl = project.website || project.repository;
@@ -26,9 +29,8 @@ export default function ProjectCard({
         <ProjectVisual
           slug={project.slug}
           title={project.title}
-          category={project.category}
-          year={project.year}
           cover={project.cover}
+          eager={eager}
         />
         <div className="work-card-copy">
           <div className="work-card-heading">

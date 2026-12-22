@@ -8,9 +8,10 @@ import { usePathname } from "next/navigation";
 
 gsap.registerPlugin(useGSAP, ScrollToPlugin, ScrollTrigger);
 
-// Keep in sync with the pre-hide selector list in globals.css.
+// Keep in sync with the pre-hide selector list in globals.css. The first two cards on the
+// projects page are visible on load, so they are left out: hiding them delays the first paint.
 const REVEAL_TARGETS =
-  ".section-label, .section-title, .section-intro, .work-card, .archive-link, .about-copy, .toolkit-block, .experience-item, .contact-section > *";
+  ".section-label, .section-title, .section-intro, .project-list .work-card, .archive-list .work-card:nth-child(n + 3), .archive-link, .about-copy, .toolkit-block, .experience-item, .contact-section > *";
 
 type Paint = { target: HTMLElement; rest: gsap.TweenVars; active: gsap.TweenVars };
 type Interaction = {

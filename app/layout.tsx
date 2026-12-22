@@ -4,7 +4,7 @@ import Navbar from "@/app/components/Navbar";
 import Footer from "@/app/components/Footer";
 import SpaceBackdrop from "@/app/components/SpaceBackdrop";
 import MotionController from "@/app/components/MotionController";
-import { sharedOpenGraph } from "@/app/data/site";
+import { sharedOpenGraph, siteUrl } from "@/app/data/site";
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
@@ -33,7 +33,7 @@ const archiaBold = localFont({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://calvinhaviandy.vercel.app"),
+  metadataBase: new URL(siteUrl),
   title: {
     default: "Calvin Haviandy — Developer & Designer",
     template: "%s — Calvin Haviandy",
